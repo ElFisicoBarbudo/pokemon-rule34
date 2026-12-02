@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokémon en la Rule 34 · El Físico Barbudo</title>
+<meta name="description" content="¿Qué Pokémon tienen más fanart para adultos? Solo nombres y números, sin imágenes. Explora por generación, tipo y forma.">
+<style>
+@font-face{font-family:Pixel;src:url(PressStart2P.ttf)}
+:root{--rojo:#dc0a2d;--rojo2:#a00020;--tinta:#181818;--papel:#f8f8f0;--gb0:#0f380f;--gb1:#306230;--gb2:#8bac0f;--gb3:#9bbc0f;--hp:#48d048;--hpm:#f8c800;--hpb:#f03030;--suave:#585858}
+*{box-sizing:border-box}
+html{background:var(--rojo)}
+body{margin:0 auto;max-width:1000px;background:var(--rojo);color:var(--tinta);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:22px 16px 18px;position:relative;border-bottom:6px solid var(--rojo2)}
+.luces{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.lente{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#bfe8ff 0 12%,#3b9cf2 13% 60%,#1d5fa8 61%);border:5px solid #fff;box-shadow:0 0 0 3px var(--tinta)}
+.led{width:16px;height:16px;border-radius:50%;border:2px solid var(--tinta)}
+.pantalla{background:var(--gb3);border:10px solid #dedede;border-radius:6px 6px 6px 36px;box-shadow:inset 0 0 0 3px var(--gb1),0 0 0 3px var(--tinta);padding:18px;color:var(--gb0)}
+h1{font-family:Pixel;font-size:clamp(16px,4vw,28px);line-height:1.5;margin:0 0 12px;color:var(--gb0)}
+header p{margin:0;font-family:Pixel;font-size:11px;line-height:2}
+.fuente-top{margin-top:12px}
+.fuente-top a{color:var(--gb0)}
+main{padding:8px 12px}
+.panel{background:var(--papel);border:4px solid var(--tinta);border-radius:10px;box-shadow:inset 0 0 0 3px var(--papel),inset 0 0 0 6px var(--tinta);padding:20px 18px;margin:20px 0}
+h2{font-family:Pixel;font-size:13px;line-height:1.6;margin:0 0 14px}
+h2::before{content:"▶ ";}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tile{background:var(--gb3);border:3px solid var(--gb0);padding:12px;color:var(--gb0)}
+.tile b{display:block;font-family:Pixel;font-size:clamp(13px,2.2vw,18px);overflow-wrap:anywhere;margin-bottom:8px}
+.tile span{font-size:13px}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+input,select{font-family:Pixel;font-size:10px;background:#fff;color:var(--tinta);border:3px solid var(--tinta);border-radius:4px;padding:10px}
+input{flex:1 1 220px}
+table{width:100%;border-collapse:collapse;font-family:Pixel;font-size:10px}
+th{text-align:left;padding:10px 6px;border-bottom:3px solid var(--tinta);cursor:pointer;user-select:none;white-space:nowrap}
+th[data-k]:hover{color:var(--rojo)}
+td{padding:7px 6px;border-bottom:2px dotted #c8c8c0;vertical-align:middle;line-height:1.6}
+tr:hover td{background:#e8f0d0}
+td.num{text-align:right;white-space:nowrap}
+.hp{display:flex;align-items:center;gap:4px;font-family:Pixel;font-size:8px;color:#f8a800}
+.hp i{font-style:normal;background:var(--tinta);color:#f8a800;padding:1px 3px;border-radius:3px 0 0 3px}
+.hp .caja{flex:1;height:10px;border:2px solid var(--tinta);border-radius:0 6px 6px 0;background:#fff;padding:1px}
+.hp .caja div{height:100%;border-radius:0 3px 3px 0}
+.tipo{display:inline-block;font-family:Pixel;font-size:7px;padding:3px 4px;margin:1px 2px 1px 0;border-radius:3px;color:#fff;text-shadow:1px 1px 0 #0006;border:1px solid #0004}
+.sin{color:#909090}
+.graf{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.fila{display:grid;grid-template-columns:120px 1fr 64px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.fila>span:first-child{font-family:Pixel;font-size:9px}
+.fila .b{height:12px;border:2px solid var(--tinta);border-radius:0 6px 6px 0}
+.fila .v{text-align:right;font-family:Pixel;font-size:9px}
+.nota{font-size:14px;color:var(--suave)}
+.mas{display:block;margin:14px auto 0;font-family:Pixel;font-size:11px;background:#fff;color:var(--tinta);border:3px solid var(--tinta);border-radius:6px;padding:12px 16px;cursor:pointer}
+.mas::before{content:"▶ "}
+a{color:var(--rojo2);font-weight:600}
+.fuentes li{margin:6px 0}
+footer{text-align:center;padding:16px 16px 40px;color:#fff;font-size:13px}
+footer a{color:#fff}
+@media (max-width:640px){.oc{display:none}.fila{grid-template-columns:96px 1fr 56px}.lente{width:48px;height:48px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="luces"><div class="lente"></div><div class="led" style="background:#f03030"></div><div class="led" style="background:#f8d030"></div><div class="led" style="background:#48d048"></div></div>
+  <div class="pantalla">
+  <h1>POKéMON EN LA RULE 34</h1>
+  <p>«Si existe, hay porno de ello». Pero no a partes iguales. Esta web solo usa <b>nombres y números</b>: cuántas obras lleva la etiqueta de cada Pokémon en rule34.xxx. No hay ni una imagen.</p>
+  <p class="fuente-top">Fuente de los datos: <a href="https://huggingface.co/datasets/CalamitousFelicitousness/prompt-vocab" rel="noopener">lista de etiquetas de rule34.xxx (prompt-vocab, SD.Next)</a> y <a href="https://github.com/PokeAPI/pokeapi" rel="noopener">PokeAPI</a>.</p>
+  </div>
+</header>
+<main>
+  <section class="panel">
+    <h2>EN RESUMEN</h2>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <section class="panel">
+    <h2>BUSCA TU POKÉMON</h2>
+    <div class="filtros">
+      <input id="q" type="search" placeholder="Nombre o nº de la Pokédex…" aria-label="Buscar Pokémon">
+      <select id="fg" aria-label="Generación"><option value="">Todas las generaciones</option></select>
+      <select id="ft" aria-label="Tipo"><option value="">Todos los tipos</option></select>
+      <select id="fs" aria-label="Forma"><option value="">Todas las formas</option></select>
+    </div>
+    <p class="nota"><span id="cuenta"></span> La barra de HP va en raíz cuadrada para que también se vean los pequeños.</p>
+    <table>
+      <thead><tr>
+        <th data-k="r">Puesto</th><th data-k="n" class="oc">Nº</th><th data-k="nom">Pokémon</th><th data-k="g" class="oc">Gen.</th>
+        <th class="oc">Tipo</th><th data-k="f" class="oc">Forma</th><th data-k="o">Obras</th><th style="width:22%" title="Longitud proporcional a la raíz cuadrada de las obras, para que se vean también los pequeños">HP</th>
+      </tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+    <button class="mas" id="mas">VER MÁS</button>
+  </section>
+
+  <section class="panel">
+    <h2>¿QUÉ INICIAL ELEGIRÍAS?</h2>
+    <p class="nota">Obras sumadas de las 9 líneas de iniciales de cada tipo (27 Pokémon por tipo).</p>
+    <div id="iniciales"></div>
+  </section>
+
+  <section class="panel graf">
+    <div><h2>POR GENERACIÓN</h2><p class="nota">Obras del Pokémon típico de cada generación (mediana).</p><div id="ggen"></div></div>
+    <div><h2>POR TIPO</h2><p class="nota">Mediana de obras por Pokémon de ese tipo.</p><div id="gtipo"></div></div>
+    <div><h2>POR FORMA</h2><p class="nota">La «forma» oficial de la Pokédex. Mediana de obras.</p><div id="gforma"></div></div>
+  </section>
+
+  <section class="panel">
+    <h2>FUENTE DE LOS DATOS</h2>
+    <ul class="fuentes nota">
+      <li><b>Obras por Pokémon:</b> <a href="https://huggingface.co/datasets/CalamitousFelicitousness/prompt-vocab" rel="noopener">prompt-vocab</a>, la lista de etiquetas de rule34.xxx con su número de publicaciones que recopila el proyecto abierto SD.Next (versión del 22 de abril de 2026). Si un Pokémon tiene varias etiquetas, se usa la de más obras. El archivo tiene huecos: 55 Pokémon (por ejemplo Psyduck o Mawile) no aparecen y salen como «sin datos», no como cero.</li>
+      <li><b>Generación, tipos, forma, legendarios y bebés:</b> <a href="https://github.com/PokeAPI/pokeapi" rel="noopener">PokeAPI</a> (sus <a href="https://github.com/PokeAPI/pokeapi/tree/master/data/v2/csv" rel="noopener">tablas CSV</a>). La «forma» es la clasificación oficial de la Pokédex: los iconos de cuadrúpedo, bípedo, humanoide…</li>
+      <li><b>Datos de esta web:</b> <a href="datos.json">datos.json</a>, por si quieres hacer tus propias cuentas.</li>
+    </ul>
+    <p class="nota">El coeficiente de Gini mide lo desigual que es un reparto: 0 si todos tienen lo mismo, 1 si uno se lo queda todo.</p>
+  </section>
+</main>
+<footer>Fuente de los datos: <a href="https://huggingface.co/datasets/CalamitousFelicitousness/prompt-vocab" rel="noopener">prompt-vocab (SD.Next)</a> · <a href="https://github.com/PokeAPI/pokeapi" rel="noopener">PokeAPI</a><br>Hecho por <a href="https://www.instagram.com/elfisicobarbudo/" rel="noopener">El Físico Barbudo</a>. Pokémon es una marca de Nintendo, Game Freak y Creatures; esta web no tiene relación con ellos.</footer>
+<script>
+const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const med=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length?(s.length%2?s[m]:(s[m-1]+s[m])/2):0};
+fetch('datos.json').then(r=>r.json()).then(raw=>{
+  const P=raw.map(([n,nom,g,t,f,leg,bebe,o])=>({n,nom,g,t,f,leg,bebe,o}));
+  const con=P.filter(p=>p.o>0).sort((a,b)=>b.o-a.o); con.forEach((p,i)=>p.r=i+1);
+  const tot=con.reduce((s,p)=>s+p.o,0), maxo=con[0].o;
+  // Gini
+  const xs=con.map(p=>p.o).sort((a,b)=>a-b),N=xs.length; let g=0; xs.forEach((x,i)=>g+=(2*(i+1)-N-1)*x); g/=N*tot;
+  let acc=0,mitad=0; for(const p of con){acc+=p.o;mitad++; if(acc>=tot/2)break}
+  const eev=['Eevee','Vaporeon','Jolteon','Flareon','Espeon','Umbreon','Leafeon','Glaceon','Sylveon'];
+  const fe=con.filter(p=>eev.includes(p.nom)).reduce((s,p)=>s+p.o,0);
+  document.getElementById('tiles').innerHTML=[
+    [fmt(N),'Pokémon con datos (de 1.025)'],[con[0].nom,'el número 1, con '+fmt(con[0].o)+' obras'],
+    [mitad,'Pokémon se llevan la mitad de todo'],[g.toFixed(2).replace('.',','),'coeficiente de Gini'],
+    [Math.round(100*fe/tot)+' %','para la familia Eevee (9 Pokémon)'],[fmt(med(xs)),'obras tiene el Pokémon típico (mediana)']
+  ].map(([b,s])=>`<div class="tile"><b>${b}</b><span>${s}</span></div>`).join('');
+  // filtros
+  const uniq=a=>[...new Set(a)].sort((x,y)=>(''+x).localeCompare(''+y,'es',{numeric:true}));
+  const opt=(id,vals,lab)=>document.getElementById(id).insertAdjacentHTML('beforeend',vals.map(v=>`<option value="${v}">${lab(v)}</option>`).join(''));
+  opt('fg',uniq(P.map(p=>p.g)),v=>v+'.ª generación'); opt('ft',uniq(P.flatMap(p=>p.t)),v=>v); opt('fs',uniq(P.map(p=>p.f)),v=>v);
+  let orden='r',asc=true,limite=50;
+  const TC={Normal:'#a8a878',Fuego:'#f08030',Agua:'#6890f0',Planta:'#78c850',Eléctrico:'#e0b800',Hielo:'#70c8c8',Lucha:'#c03028',Veneno:'#a040a0',Tierra:'#c8a048',Volador:'#a890f0',Psíquico:'#f85888',Bicho:'#a8b820',Roca:'#b8a038',Fantasma:'#705898',Dragón:'#7038f8',Siniestro:'#705848',Acero:'#a0a0b8',Hada:'#e888c8'};
+  const hpCol=f=>f>.5?'var(--hp)':f>.2?'var(--hpm)':'var(--hpb)';
+  const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+  function pinta(){
+    const q=norm(document.getElementById('q').value.trim()),fg=document.getElementById('fg').value,ft=document.getElementById('ft').value,fs=document.getElementById('fs').value;
+    let L=P.filter(p=>(!q||norm(p.nom).includes(q)||String(p.n)===q)&&(!fg||p.g==fg)&&(!ft||p.t.includes(ft))&&(!fs||p.f===fs));
+    const k=orden; L.sort((a,b)=>{let x=a[k],y=b[k]; if(k==='r'){x=x||1e9;y=y||1e9} if(k==='nom')return asc?x.localeCompare(y,'es'):y.localeCompare(x,'es'); return asc?x-y:y-x});
+    document.getElementById('cuenta').textContent=L.length+' Pokémon'+(L.length>limite?` · mostrando ${limite}`:'');
+    document.getElementById('tb').innerHTML=L.slice(0,limite).map(p=>`<tr><td class="num">${p.r?'#'+p.r:'—'}</td><td class="num oc">${p.n}</td><td>${p.nom}${p.leg?' ★':''}</td><td class="num oc">${p.g}</td><td class="oc">${p.t.map(t=>`<span class="tipo" style="background:${TC[t]||'#888'}">${t}</span>`).join('')}</td><td class="oc">${p.f}</td><td class="num">${p.o?fmt(p.o):'<span class="sin">sin datos</span>'}</td><td><div class="hp"><i>HP</i><div class="caja"><div style="width:${p.o?Math.max(1,100*Math.sqrt(p.o/maxo)):0}%;background:${hpCol(Math.sqrt(p.o/maxo))}"></div></div></div></td></tr>`).join('');
+    document.getElementById('mas').style.display=L.length>limite?'block':'none';
+  }
+  ['q','fg','ft','fs'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{limite=50;pinta()}));
+  document.querySelectorAll('th[data-k]').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k; if(orden===k)asc=!asc; else{orden=k;asc=(k==='r'||k==='nom'||k==='n'||k==='g')} pinta()}));
+  document.getElementById('mas').addEventListener('click',()=>{limite+=100;pinta()});
+  pinta();
+  // gráficos
+  function barras(id,grupos,col,porClave){
+    const arr=Object.entries(grupos).map(([k,v])=>[k,med(v),v.length]).sort((a,b)=>porClave?parseInt(a[0])-parseInt(b[0]):b[1]-a[1]); const m=Math.max(...arr.map(a=>a[1]));
+    document.getElementById(id).innerHTML=arr.map(([k,v,n])=>`<div class="fila"><span title="${n} Pokémon">${k}</span><div class="b" style="width:${100*v/m}%;background:${col}"></div><span class="v">${fmt(Math.round(v))}</span></div>`).join('');
+  }
+  const G={},T={},F={};
+  con.forEach(p=>{(G[p.g+'.ª gen.']??=[]).push(p.o);p.t.forEach(t=>(T[t]??=[]).push(p.o));(F[p.f]??=[]).push(p.o)});
+  barras('ggen',G,'var(--hp)',true); barras('gtipo',T,'#f85888'); barras('gforma',F,'#6890f0');
+  const INI={Fuego:[4,5,6,155,156,157,255,256,257,390,391,392,498,499,500,653,654,655,725,726,727,813,814,815,909,910,911],
+             Planta:[1,2,3,152,153,154,252,253,254,387,388,389,495,496,497,650,651,652,722,723,724,810,811,812,906,907,908],
+             Agua:[7,8,9,158,159,160,258,259,260,393,394,395,501,502,503,656,657,658,728,729,730,816,817,818,912,913,914]};
+  const byN=Object.fromEntries(P.map(p=>[p.n,p]));
+  const sum=Object.entries(INI).map(([k,ids])=>{const L=ids.map(i=>byN[i]);return [k,L.reduce((s,p)=>s+p.o,0),L.filter(p=>p.o).sort((a,b)=>b.o-a.o).slice(0,3)]}).sort((a,b)=>b[1]-a[1]);
+  const col={Fuego:'#f08030',Agua:'#6890f0',Planta:'#78c850'};
+  document.getElementById('iniciales').innerHTML=sum.map(([k,v,top])=>`<div class="fila"><span>${k}</span><div class="b" style="width:${100*v/sum[0][1]}%;background:${col[k]}"></div><span class="v">${fmt(v)}</span></div><p class="nota" style="margin:0 0 12px 128px;font-size:13px">${top.map(p=>p.nom+' ('+fmt(p.o)+')').join(' · ')}</p>`).join('');
+});
+</script>
+</body>
+</html>
