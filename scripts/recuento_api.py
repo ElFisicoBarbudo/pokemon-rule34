@@ -20,17 +20,20 @@ TIPOS = {"0": "general", "1": "artist", "3": "copyright", "4": "character", "5":
 
 def get(params):
     url = API + "?" + urllib.parse.urlencode({**params, **CRED})
-    for intento in range(4):
+    for intento in range(5):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
                 return r.read().decode("utf-8", "replace")
         except Exception as e:
-            time.sleep(2 + 3 * intento)
-    raise RuntimeError("Sin respuesta: " + url)
+            time.sleep(3 + 5 * intento)
+    print("  (sin respuesta para", params.get("name"), "- se anota como error y sigue)", flush=True)
+    return None
 
 def etiqueta(nombre):
     """Devuelve (count, tipo) de la etiqueta exacta, o (0, '') si no existe."""
     xml = get({"page": "dapi", "s": "tag", "q": "index", "name": nombre})
+    if xml is None:
+        return -1, "error"
     if "missing authentication" in xml.lower() or "api key" in xml.lower():
         sys.exit("La API pide credenciales: define R34_USER_ID y R34_API_KEY.")
     try:
@@ -71,8 +74,10 @@ def main():
             res = []
             for cand in candidatas(e["identifier"]):
                 cnt, tipo = etiqueta(cand)
-                if cnt:
+                if cnt > 0:
                     res.append((cnt, cand, tipo))
+                elif cnt < 0:
+                    res.append((0, cand, "error"))
                 time.sleep(0.35)
             res.sort(reverse=True)
             mejor = res[0] if res else (0, "", "")
