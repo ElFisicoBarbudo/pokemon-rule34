@@ -307,7 +307,7 @@ fetch('datos.json').then(r=>r.json()).then(raw=>{
   fetch('top100.json').then(r=>r.json()).then(T100=>{
     const cls=r=>r[3]==='Pokémon'?(r[4]==='pokemon'?'pk':'fr'):'ot';
     const nPk=T100.filter(r=>cls(r)==='pk').length,nFr=T100.filter(r=>cls(r)==='fr').length;
-    document.getElementById('leyenda').innerHTML=`<li><i style="background:var(--amarillo)"></i><span><b>${nPk}</b> Pokémon</span></li><li><i style="background:#6890f0"></i><span><b>${nFr}</b> de la franquicia Pokémon, pero no Pokémon (entrenadoras como Misty)</span></li><li><i style="background:#f4f4f4"></i><span><b>${100-nPk-nFr}</b> de otras franquicias</span></li>`;
+    document.getElementById('leyenda').innerHTML=`<li><i style="background:var(--amarillo)"></i><span><b>${nPk}</b> Pokémon</span></li><li><i style="background:#6890f0"></i><span><b>${nFr}</b> personajes humanos de Pokémon</span></li><li><i style="background:#f4f4f4"></i><span><b>${100-nPk-nFr}</b> de otras franquicias</span></li>`;
     const lec=document.getElementById('lectura'),cubos=document.getElementById('cubos');
     cubos.innerHTML=T100.map((r,i)=>`<button class="cubo ${cls(r)}" role="listitem" data-i="${i}" aria-label="${r[0]}. ${r[1]} (${r[3]})">${r[0]}</button>`).join('');
     const lee=b=>{const r=T100[b.dataset.i];cubos.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');lec.innerHTML=`#${r[0]} ${r[1]}<br>${r[3]} · ${fmt(r[2])} obras`};
