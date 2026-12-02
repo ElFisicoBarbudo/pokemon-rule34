@@ -113,6 +113,12 @@ td.tp{white-space:nowrap}
 .graf .ancho{grid-column:1/-1}
 .barra{display:grid;grid-template-columns:136px 1fr 56px;gap:8px;align-items:center;margin:5px 0}
 .barra>span:first-child{font-family:Pixel;font-size:9px;line-height:1.4}
+.barra .top1{grid-column:2/4;display:flex;align-items:center;gap:4px;font-size:12px;color:var(--suave);margin:-6px 0 4px;min-height:32px}
+.barra .top1 img{width:32px;height:32px;image-rendering:pixelated;margin:-4px 0}
+.barra .top1 b{font-family:Pixel;font-size:8px;color:var(--tinta);font-weight:400}
+.lorenz{display:block;width:100%;height:auto;margin-top:8px;background:#fff;border:2px solid var(--tinta);border-radius:4px}
+.eeveelu{display:grid;grid-template-columns:repeat(9,1fr);margin-top:6px}
+.eeveelu img{width:100%;max-width:40px;height:auto;aspect-ratio:1;image-rendering:pixelated}
 .barra .v{text-align:right;font-family:Pixel;font-size:9px}
 .barra .c{height:12px}
 .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 26px}
@@ -214,7 +220,7 @@ footer a{color:var(--amarillo)}
 
 <section class="caja" id="graficos">
   <h2>GRÁFICOS</h2>
-  <p class="sub">Obras del Pokémon típico de cada grupo (mediana). La mediana evita que un Gardevoir lo distorsione todo.</p>
+  <p class="sub">La barra es el número de obras del Pokémon típico de cada grupo (mediana), que evita que un Gardevoir lo distorsione todo. Debajo, el Pokémon con más obras de cada grupo.</p>
   <div class="graf">
     <div><h2>POR GENERACIÓN</h2><div id="ggen"></div></div>
     <div><h2>POR FORMA</h2><div id="gforma"></div></div>
@@ -252,6 +258,7 @@ fetch('datos.json').then(r=>r.json()).then(raw=>{
   const con=P.filter(p=>p.o>0).sort((a,b)=>b.o-a.o); con.forEach((p,i)=>p.r=i+1);
   const tot=con.reduce((s,p)=>s+p.o,0), maxo=con[0].o;
   const xs=con.map(p=>p.o).sort((a,b)=>a-b),N=xs.length; let g=0; xs.forEach((x,i)=>g+=(2*(i+1)-N-1)*x); g/=N*tot;
+  const top10=xs.slice(-Math.floor(N/10)).reduce((a,b)=>a+b,0)/tot;
   let acc=0,mitad=0; for(const p of con){acc+=p.o;mitad++; if(acc>=tot/2)break}
   const eev=['Eevee','Vaporeon','Jolteon','Flareon','Espeon','Umbreon','Leafeon','Glaceon','Sylveon'];
   const fe=con.filter(p=>eev.includes(p.nom)).reduce((s,p)=>s+p.o,0);
@@ -259,11 +266,15 @@ fetch('datos.json').then(r=>r.json()).then(raw=>{
     ['POKéMON',fmt(N),'Pokémon, todos con al menos una obra',1],
     ['Nº 1',con[0].nom,fmt(con[0].o)+' obras',1],
     ['MITAD',String(mitad),'Pokémon se llevan la mitad de todas las obras',mitad/N],
-    ['GINI',g.toFixed(2).replace('.',','),'coeficiente de Gini (0 = reparto igual, 1 = uno se lo queda todo)',g],
-    ['EEVEE',Math.round(100*fe/tot)+' %','para la familia Eevee (9 Pokémon)',fe/tot],
+    ['GINI',g.toFixed(2).replace('.',','),'coeficiente de Gini (0 = reparto igual, 1 = uno se lo queda todo)',g,'lorenz'],
+    ['EEVEE',Math.round(100*fe/tot)+' %','de todas las obras de Pokémon son de Eevee y sus 8 evoluciones: 9 Pokémon de 1.025 (menos del 1 %) se llevan 15 de cada 100 obras',fe/tot,'eevee'],
     ['TÍPICO',fmt(med(xs)),'obras tiene el Pokémon típico (mediana)',med(xs)/maxo]
   ];
-  document.getElementById('tiles').innerHTML=est.map(([e,b,s,f])=>`<div class="estado"><div class="fila1"><span>${e}</span></div><b>${b}</b><span class="t">${s}</span><div class="hpbar"><i>HP</i>${hp(Math.min(1,f))}</div></div>`).join('');
+  // Curva de Lorenz: % de Pokémon (de menos a más obras) frente a % de obras acumuladas
+  const lorenz=()=>{const W=200,H=120,pts=[[0,H]];let a=0;xs.forEach((x,i)=>{a+=x;if(i%5===4||i===N-1)pts.push([W*(i+1)/N,H-H*a/tot])});const d=pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
+    return `<svg class="lorenz" viewBox="-28 -8 236 152" role="img" aria-label="Curva de Lorenz: el 90 % de los Pokémon con menos obras se reparten solo el ${Math.round(100*(1-top10))} % de las obras"><polygon points="0,${H} ${d} ${W},0" fill="#f0503833"/><line x1="0" y1="${H}" x2="${W}" y2="0" stroke="#58d080" stroke-width="2.5" stroke-dasharray="5 3"/><polyline points="${d}" fill="none" stroke="#f05038" stroke-width="3"/><rect x="0" y="0" width="${W}" height="${H}" fill="none" stroke="#202028" stroke-width="1.5"/><text x="${W/2}" y="${H+16}" font-family="Pixel" font-size="7" text-anchor="middle">% DE POKéMON →</text><text x="-14" y="${H/2}" font-family="Pixel" font-size="7" text-anchor="middle" transform="rotate(-90 -14 ${H/2})">% DE OBRAS →</text><text x="58" y="70" font-family="Pixel" font-size="7" fill="#2f8f50" transform="rotate(-31 58 70)">REPARTO IGUAL</text><text x="128" y="112" font-family="Pixel" font-size="7" fill="#c03020">REAL</text></svg><span class="t" style="display:block;margin-top:6px">Cuanto más se aleja la curva roja de la diagonal, más desigual. El hueco rojo es lo que mide el Gini.</span>`};
+  const eevIds=[133,134,135,136,196,197,470,471,700];
+  document.getElementById('tiles').innerHTML=est.map(([e,b,s,f,x])=>`<div class="estado"><div class="fila1"><span>${e}</span></div><b>${b}</b><span class="t">${s}</span>${x==='lorenz'?lorenz():x==='eevee'?`<div class="eeveelu">${eevIds.map(n=>`<img src="${SPR(n)}" alt="${byN[n].nom}" title="${byN[n].nom}">`).join('')}</div><div class="hpbar"><i>HP</i>${hp(f)}</div>`:`<div class="hpbar"><i>HP</i>${hp(Math.min(1,f))}</div>`}</div>`).join('');
   const uniq=a=>[...new Set(a)].sort((x,y)=>(''+x).localeCompare(''+y,'es',{numeric:true}));
   const opt=(id,vals,lab)=>document.getElementById(id).insertAdjacentHTML('beforeend',vals.map(v=>`<option value="${v}">${lab(v)}</option>`).join(''));
   opt('fg',uniq(P.map(p=>p.g)),v=>v+'.ª gen.'); opt('ft',uniq(P.flatMap(p=>p.t)),v=>v); opt('fs',uniq(P.map(p=>p.f)),v=>v);
@@ -320,14 +331,14 @@ fetch('datos.json').then(r=>r.json()).then(raw=>{
              Planta:[1,2,3,152,153,154,252,253,254,387,388,389,495,496,497,650,651,652,722,723,724,810,811,812,906,907,908],
              Agua:[7,8,9,158,159,160,258,259,260,393,394,395,501,502,503,656,657,658,728,729,730,816,817,818,912,913,914]};
   const sum=Object.entries(INI).map(([k,ids])=>{const L=ids.map(i=>byN[i]);return [k,L.reduce((s,p)=>s+p.o,0),L.filter(p=>p.o).sort((a,b)=>b.o-a.o).slice(0,3)]}).sort((a,b)=>b[1]-a[1]);
-  document.getElementById('ini').innerHTML=sum.map(([k,v,top],i)=>`<div class="estado"><div class="fila1"><span>${k.toUpperCase()}</span><span>${i===0?'¡GANA!':''}</span></div><div class="sprs">${top.map(p=>`<img src="${SPR(p.n)}" alt="${p.nom}" title="${p.nom}" loading="lazy">`).join('')}</div><b>${fmt(v)}</b><span class="nombres">${top.map(p=>p.nom+' ('+fmt(p.o)+')').join(' · ')}</span><div class="hpbar"><i>HP</i>${hp(v/sum[0][1],TC[k])}</div></div>`).join('');
+  document.getElementById('ini').innerHTML=sum.map(([k,v,top],i)=>`<div class="estado"><div class="fila1"><span>${k.toUpperCase()}</span><span style="font-size:20px;line-height:1" aria-label="puesto ${i+1}">${['🥇','🥈','🥉'][i]}</span></div><div class="sprs">${top.map(p=>`<img src="${SPR(p.n)}" alt="${p.nom}" title="${p.nom}" loading="lazy">`).join('')}</div><b>${fmt(v)}</b><span class="nombres">${top.map(p=>p.nom+' ('+fmt(p.o)+')').join(' · ')}</span><div class="hpbar"><i>HP</i>${hp(v/sum[0][1],TC[k])}</div></div>`).join('');
   // Gráficos
   function barras(id,grupos,col,porClave){
-    const arr=Object.entries(grupos).map(([k,v])=>[k,med(v),v.length]).sort((a,b)=>porClave?parseInt(a[0])-parseInt(b[0]):b[1]-a[1]); const m=Math.max(...arr.map(a=>a[1]));
-    document.getElementById(id).innerHTML=arr.map(([k,v,n])=>`<div class="barra"><span title="${n} Pokémon">${k}</span>${hp(v/m,typeof col==='function'?col(k):col)}<span class="v">${fmt(v)}</span></div>`).join('');
+    const arr=Object.entries(grupos).map(([k,v])=>[k,med(v.map(p=>p.o)),v.length,v.reduce((a,b)=>b.o>a.o?b:a)]).sort((a,b)=>porClave?parseInt(a[0])-parseInt(b[0]):b[1]-a[1]); const m=Math.max(...arr.map(a=>a[1]));
+    document.getElementById(id).innerHTML=arr.map(([k,v,n,t])=>`<div class="barra"><span title="${n} Pokémon">${k}</span>${hp(v/m,typeof col==='function'?col(k):col)}<span class="v">${fmt(v)}</span><div class="top1"><img src="${SPR(t.n)}" alt="" loading="lazy" title="Top 1 de ${k}"><b>${t.nom}</b> ${fmt(t.o)}</div></div>`).join('');
   }
   const G={},T={},F={};
-  con.forEach(p=>{(G[p.g+'.ª gen.']??=[]).push(p.o);p.t.forEach(t=>(T[t]??=[]).push(p.o));(F[p.f]??=[]).push(p.o)});
+  con.forEach(p=>{(G[p.g+'.ª gen.']??=[]).push(p);p.t.forEach(t=>(T[t]??=[]).push(p));(F[p.f]??=[]).push(p)});
   barras('ggen',G,'var(--hp)',true); barras('gforma',F,'#6890f0'); barras('gtipo',T,k=>TC[k]||'#888');
 });
 </script>
