@@ -109,6 +109,12 @@ td.tp{white-space:nowrap}
 .ini .sprs{display:flex;justify-content:center;gap:2px;height:72px;margin:6px 0}
 .ini .sprs img{width:72px;height:72px;image-rendering:pixelated}
 .ini .nombres{font-size:12px;color:var(--suave)}
+#olv .sprs img{width:60px;height:60px}
+.porgen{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin-top:10px}
+.porgen div{text-align:center;font-size:11px;color:var(--suave);background:var(--crema);border:2px solid var(--tinta);border-radius:4px;padding:4px 2px}
+.porgen img{width:100%;max-width:56px;aspect-ratio:1;image-rendering:pixelated;display:block;margin:0 auto}
+.porgen b{display:block;font-family:Pixel;font-size:7px;color:var(--tinta);font-weight:400}
+@media (max-width:640px){.porgen{grid-template-columns:repeat(3,1fr)}}
 .graf{display:grid;grid-template-columns:1fr 1fr;gap:22px 30px}
 .graf .ancho{grid-column:1/-1}
 .barra{display:grid;grid-template-columns:136px 1fr 56px;gap:8px;align-items:center;margin:5px 0}
@@ -169,7 +175,7 @@ footer a{color:var(--amarillo)}
   </div>
   <nav class="menu" aria-label="Secciones">
     <a href="#resumen">RESUMEN</a><a href="#pokedex">POKéDEX</a>
-    <a href="#top100">TOP 100</a><a href="#iniciales">INICIALES</a><a href="#graficos">GRÁFICOS</a>
+    <a href="#top100">TOP 100</a><a href="#iniciales">INICIALES</a><a href="#olvidados">OLVIDADOS</a><a href="#graficos">GRÁFICOS</a>
     <a href="#fuentes">FUENTES</a>
   </nav>
 </section>
@@ -216,6 +222,15 @@ footer a{color:var(--amarillo)}
   <h2>¿QUÉ INICIAL ELEGIRÍAS?</h2>
   <p class="sub">Obras sumadas de las 9 líneas de iniciales de cada tipo (27 Pokémon por tipo). Internet lo tiene claro.</p>
   <div class="ini" id="ini"></div>
+</section>
+
+<section class="caja" id="olvidados">
+  <h2>LOS OLVIDADOS</h2>
+  <p class="sub">Los Pokémon con menos obras de todos. Sí, alguien se ha tomado la molestia.</p>
+  <div class="ini" id="olv"></div>
+  <p class="sub" id="olvnota" style="margin:14px 0 0"></p>
+  <h2 style="margin-top:18px">EL MENOS DIBUJADO DE CADA GENERACIÓN</h2>
+  <div class="porgen" id="porgen"></div>
 </section>
 
 <section class="caja" id="graficos">
@@ -332,6 +347,13 @@ fetch('datos.json').then(r=>r.json()).then(raw=>{
              Agua:[7,8,9,158,159,160,258,259,260,393,394,395,501,502,503,656,657,658,728,729,730,816,817,818,912,913,914]};
   const sum=Object.entries(INI).map(([k,ids])=>{const L=ids.map(i=>byN[i]);return [k,L.reduce((s,p)=>s+p.o,0),L.filter(p=>p.o).sort((a,b)=>b.o-a.o).slice(0,3)]}).sort((a,b)=>b[1]-a[1]);
   document.getElementById('ini').innerHTML=sum.map(([k,v,top],i)=>`<div class="estado"><div class="fila1"><span>${k.toUpperCase()}</span><span style="font-size:20px;line-height:1" aria-label="puesto ${i+1}">${['🥇','🥈','🥉'][i]}</span></div><div class="sprs">${top.map(p=>`<img src="${SPR(p.n)}" alt="${p.nom}" title="${p.nom}" loading="lazy">`).join('')}</div><b>${fmt(v)}</b><span class="nombres">${top.map(p=>p.nom+' ('+fmt(p.o)+')').join(' · ')}</span><div class="hpbar"><i>HP</i>${hp(v/sum[0][1],TC[k])}</div></div>`).join('');
+  // Los olvidados: los tres recuentos más bajos (con empates)
+  const minimos=[...new Set(con.map(p=>p.o))].sort((a,b)=>a-b).slice(0,3);
+  const etq=['ÚLTIMO','PENÚLTIMOS','ANTEPENÚLTIMOS'];
+  document.getElementById('olv').innerHTML=minimos.map((v,i)=>{const L=con.filter(p=>p.o===v);return `<div class="estado"><div class="fila1"><span>${L.length>1?etq[i]:etq[i].replace(/S$/,'')}</span><span>${L.length>1?'EMPATE ×'+L.length:''}</span></div><div class="sprs" style="flex-wrap:wrap;height:auto;min-height:72px">${L.map(p=>`<img src="${SPR(p.n)}" alt="${p.nom}" title="${p.nom}" loading="lazy">`).join('')}</div><b>${v} ${v===1?'obra':'obras'}</b><span class="nombres">${L.map(p=>p.nom).join(' · ')}</span></div>`}).join('');
+  const menos10=con.filter(p=>p.o<10),g9=menos10.filter(p=>p.g===9).length;
+  document.getElementById('olvnota').textContent=`${menos10.length} Pokémon tienen menos de 10 obras, y ${g9} de ellos son de la 9.ª generación, la más reciente: les falta tiempo… o fans.`;
+  document.getElementById('porgen').innerHTML=[1,2,3,4,5,6,7,8,9].map(g=>{const L=con.filter(p=>p.g===g),m=Math.min(...L.map(p=>p.o)),W=L.filter(p=>p.o===m);return `<div><b>${g}.ª GEN.</b><img src="${SPR(W[0].n)}" alt="${W[0].nom}" loading="lazy">${W.map(p=>p.nom).join(' / ')}<br>${m} ${m===1?'obra':'obras'}</div>`}).join('');
   // Gráficos
   function barras(id,grupos,col,porClave){
     const arr=Object.entries(grupos).map(([k,v])=>[k,med(v.map(p=>p.o)),v.length,v.reduce((a,b)=>b.o>a.o?b:a)]).sort((a,b)=>porClave?parseInt(a[0])-parseInt(b[0]):b[1]-a[1]); const m=Math.max(...arr.map(a=>a[1]));
