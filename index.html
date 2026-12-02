@@ -159,7 +159,7 @@ footer a{color:var(--amarillo)}
   <div class="dialogo">
     <p>«Si existe, hay porno de ello». Pero no a partes iguales.</p>
     <p>Aquí solo hay NOMBRES y NÚMEROS: cuántas obras lleva la etiqueta de cada Pokémon en rule34.xxx.</p>
-    <p>Fuente: <a href="https://huggingface.co/datasets/CalamitousFelicitousness/prompt-vocab" rel="noopener">prompt-vocab (SD.Next)</a> y <a href="https://github.com/PokeAPI/pokeapi" rel="noopener">PokeAPI</a>.</p>
+    <p>Fuente: <a href="https://api.rule34.xxx/" rel="noopener">API oficial de rule34.xxx</a> (2 de diciembre de 2026) y <a href="https://github.com/PokeAPI/pokeapi" rel="noopener">PokeAPI</a>.</p>
   </div>
   <nav class="menu" aria-label="Secciones">
     <a href="#resumen">RESUMEN</a><a href="#pokedex">POKéDEX</a>
@@ -176,7 +176,7 @@ footer a{color:var(--amarillo)}
 
 <section class="caja" id="top100">
   <h2>EL TOP 100 DE LA RULE 34</h2>
-  <p class="sub">Los 100 personajes con más obras de toda la web, de cualquier franquicia. Cada cubo es un personaje, ordenados del 1 al 100. Pasa el cursor o toca uno.</p>
+  <p class="sub">Los 100 personajes con más obras de toda la web, de cualquier franquicia (lista de abril de 2026). Cada cubo es un personaje, ordenados del 1 al 100. Pasa el cursor o toca uno.</p>
   <div class="top100">
     <div class="cubos" id="cubos" role="list"></div>
     <div>
@@ -195,7 +195,7 @@ footer a{color:var(--amarillo)}
     <select id="ft" aria-label="Tipo"><option value="">Tipo</option></select>
     <select id="fs" aria-label="Forma"><option value="">Forma</option></select>
   </div>
-  <p class="cuenta"><b id="cuenta"></b> · «Puesto» es entre los Pokémon; «Global», entre todos los personajes de la web. La barra de HP (en pantallas anchas) va en raíz cuadrada para que también se vean los pequeños.</p>
+  <p class="cuenta"><b id="cuenta"></b> · «Puesto» es entre los Pokémon; «Global», entre todos los personajes de la web (aproximado, con la lista de abril). La barra de HP (en pantallas anchas) va en raíz cuadrada para que también se vean los pequeños.</p>
   <table>
     <thead><tr>
       <th data-k="r" title="Puesto entre los Pokémon">Puesto</th><th data-k="n" class="oc">Nº</th><th data-k="nom">Pokémon</th><th data-k="g" class="oc">Gen.</th>
@@ -225,16 +225,16 @@ footer a{color:var(--amarillo)}
 <section class="caja" id="fuentes">
   <h2>FUENTE DE LOS DATOS</h2>
   <ul class="fuentes">
-    <li><b>Obras por Pokémon:</b> <a href="https://huggingface.co/datasets/CalamitousFelicitousness/prompt-vocab" rel="noopener">prompt-vocab</a>, la lista de etiquetas de rule34.xxx con su número de publicaciones que recopila el proyecto abierto SD.Next (versión del 22 de abril de 2026). Si un Pokémon tiene varias etiquetas, se usa la de más obras. El archivo tiene huecos: 55 Pokémon (por ejemplo Psyduck o Mawile) no aparecen y salen como «sin datos», no como cero.</li>
+    <li><b>Obras por Pokémon:</b> número de publicaciones con la etiqueta de cada Pokémon según la <a href="https://api.rule34.xxx/" rel="noopener">API oficial de rule34.xxx</a>, consultada el 2 de diciembre de 2026 (solo nombres de etiqueta y recuentos). Si un Pokémon tiene varias etiquetas (por ejemplo «nidoran♀» y «nidoran_(female)»), se usa la de más obras. El script está en <a href="https://github.com/ElFisicoBarbudo/pokemon-rule34/blob/main/scripts/recuento_api.py" rel="noopener">el repositorio</a>.</li>
     <li><b>Generación, tipos, forma, legendarios y bebés:</b> <a href="https://github.com/PokeAPI/pokeapi" rel="noopener">PokeAPI</a> (sus <a href="https://github.com/PokeAPI/pokeapi/tree/master/data/v2/csv" rel="noopener">tablas CSV</a>). La «forma» es la clasificación oficial de la Pokédex: los iconos de cuadrúpedo, bípedo, humanoide…</li>
-    <li><b>Puesto global y top 100:</b> posición entre los 124.423 personajes de la misma lista. En el top 200 se han revisado a mano las etiquetas y se han quitado las que no son personajes (especies, grupos, versiones repetidas). Más abajo la lista no está limpia, así que el puesto global es aproximado.</li>
+    <li><b>Puesto global y top 100:</b> posición entre los 124.423 personajes de <a href="https://huggingface.co/datasets/CalamitousFelicitousness/prompt-vocab" rel="noopener">prompt-vocab</a>, la lista de etiquetas de rule34.xxx que recopila SD.Next (versión del 22 de abril de 2026). Esa lista no permite pedir a la API los 124.000 personajes, así que el puesto global es de abril y aproximado: en el top 200 se han revisado a mano las etiquetas y se han quitado las que no son personajes, pero más abajo la lista no está limpia. Además, a esa lista le faltan algunos Pokémon (como Psyduck o Mawile); su puesto global se ha estimado con su recuento actual.</li>
     <li><b>Sprites:</b> los sprites oficiales de los juegos, servidos por <a href="https://github.com/PokeAPI/sprites" rel="noopener">PokeAPI/sprites</a>. No hay ninguna imagen de rule34.xxx.</li>
     <li><b>Datos de esta web:</b> <a href="datos.json">datos.json</a>, por si quieres hacer tus propias cuentas.</li>
   </ul>
   <p class="sub" style="margin-top:12px">El coeficiente de Gini mide lo desigual que es un reparto: 0 si todos tienen lo mismo, 1 si uno se lo queda todo.</p>
 </section>
 
-<footer>Hecho por <a href="https://www.instagram.com/elfisicobarbudo/" rel="noopener">El Físico Barbudo</a> · Fuente: <a href="https://huggingface.co/datasets/CalamitousFelicitousness/prompt-vocab" rel="noopener">prompt-vocab (SD.Next)</a> y <a href="https://github.com/PokeAPI/pokeapi" rel="noopener">PokeAPI</a><br>Pokémon es una marca de Nintendo, Game Freak y Creatures; esta web no tiene relación con ellos.</footer>
+<footer>Hecho por <a href="https://www.instagram.com/elfisicobarbudo/" rel="noopener">El Físico Barbudo</a> · Fuente: <a href="https://api.rule34.xxx/" rel="noopener">API oficial de rule34.xxx</a> y <a href="https://github.com/PokeAPI/pokeapi" rel="noopener">PokeAPI</a><br>Pokémon es una marca de Nintendo, Game Freak y Creatures; esta web no tiene relación con ellos.</footer>
 </div>
 
 <div id="ficha" role="tooltip"><div class="spr"><img alt="" id="fimg"></div><div class="n"><span id="fnom"></span><span id="fnum"></span></div><div class="o" id="fobr"></div></div>
@@ -256,7 +256,7 @@ fetch('datos.json').then(r=>r.json()).then(raw=>{
   const eev=['Eevee','Vaporeon','Jolteon','Flareon','Espeon','Umbreon','Leafeon','Glaceon','Sylveon'];
   const fe=con.filter(p=>eev.includes(p.nom)).reduce((s,p)=>s+p.o,0);
   const est=[
-    ['DATOS',fmt(N),'Pokémon con datos (de 1.025)',N/1025],
+    ['POKéMON',fmt(N),'Pokémon, todos con al menos una obra',1],
     ['Nº 1',con[0].nom,fmt(con[0].o)+' obras',1],
     ['MITAD',String(mitad),'Pokémon se llevan la mitad de todas las obras',mitad/N],
     ['GINI',g.toFixed(2).replace('.',','),'coeficiente de Gini (0 = reparto igual, 1 = uno se lo queda todo)',g],
