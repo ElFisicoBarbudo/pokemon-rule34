@@ -4,182 +4,291 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pokémon en la Rule 34 · El Físico Barbudo</title>
-<meta name="description" content="¿Qué Pokémon tienen más fanart para adultos? Solo nombres y números, sin imágenes. Explora por generación, tipo y forma.">
+<meta name="description" content="¿Qué Pokémon tienen más fanart para adultos? Solo nombres y números, sin imágenes de la web. Explora por generación, tipo y forma.">
 <style>
 @font-face{font-family:Pixel;src:url(PressStart2P.ttf)}
-:root{--rojo:#dc0a2d;--rojo2:#a00020;--tinta:#181818;--papel:#f8f8f0;--gb0:#0f380f;--gb1:#306230;--gb2:#8bac0f;--gb3:#9bbc0f;--hp:#48d048;--hpm:#f8c800;--hpb:#f03030;--suave:#585858}
+:root{
+  --tinta:#202028;--blanco:#f8f8f8;--crema:#f8f8d8;--marco:#506878;--marco2:#b8c8d8;
+  --hierba:#88d070;
+  --rojo:#d82828;--amarillo:#ffd800;--azul:#2a4fa0;
+  --dlg:#284860;--dlg2:#c89838;--hp:#58d080;--hpm:#f8c838;--hpb:#f05038;--suave:#585868}
 *{box-sizing:border-box}
-html{background:var(--rojo)}
-body{margin:0 auto;max-width:1000px;background:var(--rojo);color:var(--tinta);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{padding:22px 16px 18px;position:relative;border-bottom:6px solid var(--rojo2)}
-.luces{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.lente{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#bfe8ff 0 12%,#3b9cf2 13% 60%,#1d5fa8 61%);border:5px solid #fff;box-shadow:0 0 0 3px var(--tinta)}
-.led{width:16px;height:16px;border-radius:50%;border:2px solid var(--tinta)}
-.pantalla{background:var(--gb3);border:10px solid #dedede;border-radius:6px 6px 6px 36px;box-shadow:inset 0 0 0 3px var(--gb1),0 0 0 3px var(--tinta);padding:18px;color:var(--gb0)}
-h1{font-family:Pixel;font-size:clamp(16px,4vw,28px);line-height:1.5;margin:0 0 12px;color:var(--gb0)}
-header p{margin:0;max-width:62ch;font-size:16px;line-height:1.6}
-.marca{margin-left:auto;font-family:Pixel;font-size:11px;color:#fff;text-shadow:2px 2px 0 var(--rojo2)}
-.fuente-top{margin-top:10px!important;font-size:14px!important}
-.fuente-top a{color:var(--gb0)}
-main{padding:8px 12px}
-.panel{background:var(--papel);border:4px solid var(--tinta);border-radius:10px;box-shadow:inset 0 0 0 3px var(--papel),inset 0 0 0 6px var(--tinta);padding:20px 18px;margin:20px 0}
-h2{font-family:Pixel;font-size:13px;line-height:1.6;margin:0 0 14px}
-h2::before{content:"▶ ";}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.tile{background:var(--gb3);border:3px solid var(--gb0);padding:12px;color:var(--gb0)}
-.tile b{display:block;font-family:Pixel;font-size:clamp(13px,2.2vw,18px);overflow-wrap:anywhere;margin-bottom:8px}
-.tile span{font-size:13px}
-.filtros{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+html{background:var(--hierba)}
+body{margin:0;color:var(--tinta);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  background-color:var(--hierba);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' shape-rendering='crispEdges'%3E%3Cg fill='%2358a848'%3E%3Crect x='4' y='6' width='2' height='4'/%3E%3Crect x='8' y='4' width='2' height='6'/%3E%3Crect x='12' y='6' width='2' height='4'/%3E%3Crect x='20' y='22' width='2' height='4'/%3E%3Crect x='24' y='20' width='2' height='6'/%3E%3Crect x='28' y='22' width='2' height='4'/%3E%3C/g%3E%3Cg fill='%23c8f0a0'%3E%3Crect x='6' y='8' width='2' height='2'/%3E%3Crect x='22' y='24' width='2' height='2'/%3E%3C/g%3E%3C/svg%3E")}
+.envoltura{max-width:1000px;margin:0 auto;padding:18px 12px 40px}
+
+/* --- Portada tipo cartucho --- */
+.portada{display:grid;grid-template-columns:64px 1fr;background:var(--rojo);border:4px solid var(--tinta);box-shadow:8px 8px 0 #0004;overflow:hidden}
+.franja{background:linear-gradient(90deg,#c8c8c8,#e8e8e8 40%,#a8a8a8);border-right:4px solid var(--tinta);display:flex;align-items:center;justify-content:center}
+.franja span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:Pixel;font-size:16px;color:var(--azul);letter-spacing:.12em;white-space:nowrap}
+.cara{padding:26px 26px 22px;position:relative;background:radial-gradient(120% 90% at 85% 30%,#f04838 0,#d82828 45%,#a81818 100%)}
+.cara h1{font-family:Pixel;margin:0;font-size:clamp(26px,6vw,56px);line-height:1.15;color:var(--amarillo);
+  text-shadow:3px 0 0 var(--azul),-3px 0 0 var(--azul),0 3px 0 var(--azul),0 -3px 0 var(--azul),3px 3px 0 var(--azul),-3px -3px 0 var(--azul),3px -3px 0 var(--azul),-3px 3px 0 var(--azul),7px 7px 0 #0006}
+.cara h1 small{display:block;font-size:.5em;margin-top:.5em}
+.lema{margin:18px 0 0;color:#fff;font-style:italic;font-weight:700;font-size:clamp(16px,2.6vw,22px);text-shadow:2px 2px 0 #0007}
+.version{position:absolute;right:18px;bottom:14px;font-family:Pixel;font-size:10px;color:#fff;background:#0005;padding:6px 8px}
+
+/* --- Caja de diálogo + menú (combate) --- */
+.combate{display:grid;grid-template-columns:1.5fr 1fr;margin:22px 0;border:4px solid var(--tinta);box-shadow:8px 8px 0 #0004}
+.dialogo{background:var(--dlg);color:#fff;padding:18px 20px;border:6px solid var(--dlg2);outline:3px solid #f8e8b0;outline-offset:-10px}
+.dialogo p{margin:0 0 10px;font-family:Pixel;font-size:12px;line-height:2}
+.dialogo p:last-child{margin:0}
+.dialogo a{color:var(--amarillo)}
+.menu{background:var(--blanco);border-left:4px solid var(--tinta);padding:16px 14px;display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:14px 8px}
+.menu a{font-family:Pixel;font-size:12px;color:var(--tinta);text-decoration:none;padding:6px 0 6px 18px;position:relative}
+.menu a::before{content:"▶";position:absolute;left:0;opacity:0}
+.menu a:first-child::before,.menu a:hover::before,.menu a:focus-visible::before{opacity:1}
+
+/* --- Cajas tipo menú GBA --- */
+.caja{background:var(--blanco);border:4px solid var(--marco);border-radius:12px;box-shadow:inset 0 0 0 3px var(--marco2),0 0 0 3px var(--tinta),8px 8px 0 3px #0004;padding:22px 20px;margin:28px 0}
+h2{font-family:Pixel;font-size:14px;line-height:1.6;margin:0 0 6px}
+.sub{margin:0 0 16px;color:var(--suave);font-size:14px}
+
+/* --- Estado de combate (resumen) --- */
+.estados{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.estado{background:var(--crema);border:3px solid var(--tinta);border-radius:4px 16px 4px 16px;box-shadow:4px 4px 0 #50587060;padding:12px 14px 10px}
+.estado .fila1{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-family:Pixel;font-size:10px}
+.estado b{display:block;font-family:Pixel;font-size:clamp(15px,2.3vw,22px);margin:10px 0 8px;overflow-wrap:anywhere}
+.estado span.t{font-size:13px;color:var(--suave)}
+.hpbar{display:flex;align-items:center;gap:4px;margin-top:8px}
+.hpbar i{font-style:normal;font-family:Pixel;font-size:8px;color:#f8b800;background:var(--tinta);padding:2px 4px;border-radius:3px 0 0 3px}
+.c{flex:1;height:10px;border:2px solid var(--tinta);border-radius:0 6px 6px 0;background:#fff;padding:1px}
+.c div{height:100%;border-radius:0 3px 3px 0}
+
+/* --- Buscador / Pokédex --- */
+.filtros{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:10px}
 .filtros>*{min-width:0;width:100%}
-input,select{font-family:Pixel;font-size:10px;background:#fff;color:var(--tinta);border:3px solid var(--tinta);border-radius:4px;padding:10px}
-input::placeholder{color:#777}
-:focus-visible{outline:3px solid #3b9cf2;outline-offset:2px}
+input,select{font-family:Pixel;font-size:10px;background:#fff;color:var(--tinta);border:3px solid var(--marco);border-radius:6px;padding:11px 10px}
+input::placeholder{color:#888}
+:focus-visible{outline:3px solid #f8b800;outline-offset:2px}
+.cuenta{font-size:14px;color:var(--suave);margin:4px 0 12px}
+.cuenta b{color:var(--tinta)}
 table{width:100%;border-collapse:collapse;font-family:Pixel;font-size:10px}
-th{text-align:left;padding:10px 6px;border-bottom:3px solid var(--tinta);cursor:pointer;user-select:none;white-space:nowrap}
-th[data-k]:hover{color:var(--rojo)}
-th[data-k]::after{content:" ↕";color:#aaa}
-th.on::after{content:" ▼";color:var(--rojo)}
+th{text-align:left;padding:10px 6px;background:var(--marco);color:#fff;white-space:nowrap;user-select:none}
+th[data-k]{cursor:pointer}
+th[data-k]::after{content:" ↕";opacity:.5}
+th.on::after{content:" ▼";opacity:1;color:var(--amarillo)}
 th.on.asc::after{content:" ▲"}
-td{padding:7px 6px;border-bottom:2px dotted #c8c8c0;vertical-align:middle;line-height:1.6}
-tr:hover td{background:#e8f0d0}
+td{padding:6px;border-bottom:2px solid #e0e4ec;vertical-align:middle;line-height:1.6}
+tbody tr:nth-child(even) td{background:#f0f4f8}
+tbody tr:hover td{background:#fff4c8}
 td.num{text-align:right;white-space:nowrap}
-td.rk{text-align:left;color:var(--suave)}
-.hp{display:flex;align-items:center;gap:4px;font-family:Pixel;font-size:8px;color:#f8a800}
-.hp i{font-style:normal;background:var(--tinta);color:#f8a800;padding:1px 3px;border-radius:3px 0 0 3px}
-.hp .caja{flex:1;height:10px;border:2px solid var(--tinta);border-radius:0 6px 6px 0;background:#fff;padding:1px}
-.hp .caja div{height:100%;border-radius:0 3px 3px 0}
+td.rk{color:var(--suave)}
+.nom{cursor:help;border:0;border-bottom:2px dotted #a0a8b8;background:none;font:inherit;color:inherit;padding:0}
 .tipo{display:inline-block;font-family:Pixel;font-size:7px;padding:3px 4px;margin:1px 2px 1px 0;border-radius:3px;color:#fff;text-shadow:1px 1px 0 #0006;border:1px solid #0004}
-.sin{color:#909090}
-.graf{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
-.fila{display:grid;grid-template-columns:132px 1fr 64px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
-.fila>span:first-child{font-family:Pixel;font-size:9px}
-.fila .b{height:12px;border:2px solid var(--tinta);border-radius:0 6px 6px 0}
-.fila .v{text-align:right;font-family:Pixel;font-size:9px}
-.nota{font-size:14px;color:var(--suave)}
-.ini{margin:0 0 12px 140px;font-size:13px;color:var(--suave)}
-.mas{display:block;margin:14px auto 0;font-family:Pixel;font-size:11px;background:#fff;color:var(--tinta);border:3px solid var(--tinta);border-radius:6px;padding:12px 16px;cursor:pointer}
-.mas::before{content:"▶ "}
-a{color:var(--rojo2);font-weight:600}
-.fuentes li{margin:6px 0}
-footer{text-align:center;padding:16px 16px 40px;color:#fff;font-size:13px}
-footer a{color:#fff}
-@media (max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)}.filtros{grid-template-columns:1fr 1fr 1fr}.filtros input{grid-column:1/-1}}
-@media (max-width:640px){.oc{display:none}.fila{grid-template-columns:104px 1fr 52px}.ini{margin-left:0}.lente{width:48px;height:48px}
-.panel{padding:16px 12px}.tile{padding:10px}.tile span{font-size:12px}
-.hp i{display:none}.hp .caja{border-radius:0 6px 6px 0}th.hpc{width:34%!important}table{font-size:9px}td{padding:7px 3px}
-.filtros select{font-size:8px;padding:10px 4px}}
+.sin{color:#9098a8}
+.mas{display:block;margin:16px auto 0;font-family:Pixel;font-size:11px;background:var(--crema);color:var(--tinta);border:3px solid var(--tinta);border-radius:6px;padding:12px 18px 12px 30px;cursor:pointer;position:relative;box-shadow:4px 4px 0 #0003}
+.mas::before{content:"▶";position:absolute;left:10px}
+
+/* --- Ficha flotante con sprite --- */
+#ficha{position:fixed;z-index:10;pointer-events:none;width:200px;background:var(--crema);border:3px solid var(--tinta);border-radius:4px 16px 4px 16px;box-shadow:6px 6px 0 #0005;padding:8px 10px 10px;display:none;font-family:Pixel;font-size:9px}
+#ficha .spr{height:120px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse 60% 18% at 50% 86%,#88c8f0 0 98%,transparent 100%)}
+#ficha img{width:120px;height:120px;image-rendering:pixelated}
+#ficha .n{display:flex;justify-content:space-between;margin-top:4px}
+#ficha .o{margin-top:6px;color:var(--suave)}
+
+/* --- Iniciales y gráficos --- */
+.ini{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ini .estado{text-align:center}
+.ini .sprs{display:flex;justify-content:center;gap:2px;height:72px;margin:6px 0}
+.ini .sprs img{width:72px;height:72px;image-rendering:pixelated}
+.ini .nombres{font-size:12px;color:var(--suave)}
+.graf{display:grid;grid-template-columns:1fr 1fr;gap:22px 30px}
+.graf .ancho{grid-column:1/-1}
+.barra{display:grid;grid-template-columns:136px 1fr 56px;gap:8px;align-items:center;margin:5px 0}
+.barra>span:first-child{font-family:Pixel;font-size:9px;line-height:1.4}
+.barra .v{text-align:right;font-family:Pixel;font-size:9px}
+.barra .c{height:12px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 26px}
+
+/* --- Fuentes --- */
+.fuentes{margin:0;padding-left:20px}
+.fuentes li{margin:8px 0}
+a{color:var(--azul);font-weight:600}
+footer{margin-top:10px;background:var(--dlg);color:#fff;border:4px solid var(--tinta);padding:14px 16px;font-size:13px;text-align:center}
+footer a{color:var(--amarillo)}
+
+@media (max-width:820px){.estados{grid-template-columns:repeat(2,1fr)}.cols3{grid-template-columns:1fr 1fr}.graf{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .portada{grid-template-columns:36px 1fr}.franja span{font-size:10px}.cara{padding:20px 16px 46px}
+  .combate{grid-template-columns:1fr}.menu{border-left:0;border-top:4px solid var(--tinta)}
+  .dialogo p{font-size:10px}
+  .cara h1{text-shadow:2px 0 0 var(--azul),-2px 0 0 var(--azul),0 2px 0 var(--azul),0 -2px 0 var(--azul),2px 2px 0 var(--azul),-2px -2px 0 var(--azul),2px -2px 0 var(--azul),-2px 2px 0 var(--azul),4px 4px 0 #0005}
+  .cara h1 small{text-shadow:1px 0 0 var(--azul),-1px 0 0 var(--azul),0 1px 0 var(--azul),0 -1px 0 var(--azul),3px 3px 0 #0005}
+  .menu{gap:6px 8px;padding:12px}.menu a{font-size:11px}
+  .estados{gap:10px}.estado{padding:10px}.estado b{font-size:13px;overflow-wrap:normal}.estado span.t{font-size:12px}
+  .caja{padding:18px 12px}
+  .filtros{grid-template-columns:1fr 1fr 1fr}.filtros input{grid-column:1/-1}.filtros select{font-size:8px;padding:10px 4px}
+  .oc{display:none}table{font-size:9px}td{padding:7px 3px}th{padding:10px 4px}
+  td .hpbar i{display:none}th.hpc{width:30%!important}
+  .ini{grid-template-columns:1fr}.cols3{grid-template-columns:1fr}
+  .barra{grid-template-columns:108px 1fr 48px}
+}
 </style>
 </head>
 <body>
-<header>
-  <div class="luces"><div class="lente"></div><div class="led" style="background:#f03030"></div><div class="led" style="background:#f8d030"></div><div class="led" style="background:#48d048"></div><span class="marca">POKéDEX R34</span></div>
-  <div class="pantalla">
-  <h1>POKéMON EN LA RULE 34</h1>
-  <p>«Si existe, hay porno de ello». Pero no a partes iguales. Esta web solo usa <b>nombres y números</b>: cuántas obras lleva la etiqueta de cada Pokémon en rule34.xxx. No hay ni una imagen.</p>
-  <p class="fuente-top">Fuente de los datos: <a href="https://huggingface.co/datasets/CalamitousFelicitousness/prompt-vocab" rel="noopener">lista de etiquetas de rule34.xxx (prompt-vocab, SD.Next)</a> y <a href="https://github.com/PokeAPI/pokeapi" rel="noopener">PokeAPI</a>.</p>
+<div class="envoltura">
+
+<header class="portada">
+  <div class="franja" aria-hidden="true"><span>EL FÍSICO BARBUDO</span></div>
+  <div class="cara">
+    <h1>POKéMON<small>EN LA RULE 34</small></h1>
+    <p class="lema">¡Hazte con todos… los datos!</p>
+    <span class="version">EDICIÓN NÚMEROS</span>
   </div>
 </header>
-<main>
-  <section class="panel">
-    <h2>EN RESUMEN</h2>
-    <div class="tiles" id="tiles"></div>
-  </section>
 
-  <section class="panel">
-    <h2>BUSCA TU POKÉMON</h2>
-    <div class="filtros">
-      <input id="q" type="search" placeholder="Nombre o nº…" aria-label="Buscar Pokémon">
-      <select id="fg" aria-label="Generación"><option value="">Gen.</option></select>
-      <select id="ft" aria-label="Tipo"><option value="">Tipo</option></select>
-      <select id="fs" aria-label="Forma"><option value="">Forma</option></select>
-    </div>
-    <p class="nota"><b id="cuenta"></b><br>Toca una columna para ordenar. La barra de HP va en raíz cuadrada para que también se vean los pequeños.</p>
-    <table>
-      <thead><tr>
-        <th data-k="r">Puesto</th><th data-k="n" class="oc">Nº</th><th data-k="nom">Pokémon</th><th data-k="g" class="oc">Gen.</th>
-        <th class="oc">Tipo</th><th data-k="f" class="oc">Forma</th><th data-k="o">Obras</th><th class="hpc" style="width:22%" title="Longitud proporcional a la raíz cuadrada de las obras, para que se vean también los pequeños">HP</th>
-      </tr></thead>
-      <tbody id="tb"></tbody>
-    </table>
-    <button class="mas" id="mas">VER MÁS</button>
-  </section>
+<section class="combate" aria-label="Presentación">
+  <div class="dialogo">
+    <p>«Si existe, hay porno de ello». Pero no a partes iguales.</p>
+    <p>Aquí solo hay NOMBRES y NÚMEROS: cuántas obras lleva la etiqueta de cada Pokémon en rule34.xxx.</p>
+    <p>Fuente: <a href="https://huggingface.co/datasets/CalamitousFelicitousness/prompt-vocab" rel="noopener">prompt-vocab (SD.Next)</a> y <a href="https://github.com/PokeAPI/pokeapi" rel="noopener">PokeAPI</a>.</p>
+  </div>
+  <nav class="menu" aria-label="Secciones">
+    <a href="#resumen">RESUMEN</a><a href="#pokedex">POKéDEX</a>
+    <a href="#iniciales">INICIALES</a><a href="#graficos">GRÁFICOS</a>
+    <a href="#fuentes">FUENTES</a>
+  </nav>
+</section>
 
-  <section class="panel">
-    <h2>¿QUÉ INICIAL ELEGIRÍAS?</h2>
-    <p class="nota">Obras sumadas de las 9 líneas de iniciales de cada tipo (27 Pokémon por tipo).</p>
-    <div id="iniciales"></div>
-  </section>
+<section class="caja" id="resumen">
+  <h2>RESUMEN</h2>
+  <p class="sub">Las cifras clave, en formato de combate.</p>
+  <div class="estados" id="tiles"></div>
+</section>
 
-  <section class="panel graf">
-    <div><h2>POR GENERACIÓN</h2><p class="nota">Obras del Pokémon típico de cada generación (mediana).</p><div id="ggen"></div></div>
-    <div><h2>POR TIPO</h2><p class="nota">Mediana de obras por Pokémon de ese tipo.</p><div id="gtipo"></div></div>
-    <div><h2>POR FORMA</h2><p class="nota">La «forma» oficial de la Pokédex. Mediana de obras.</p><div id="gforma"></div></div>
-  </section>
+<section class="caja" id="pokedex">
+  <h2>POKéDEX</h2>
+  <p class="sub">Busca tu Pokémon. Pasa el cursor (o toca) un nombre para ver su sprite. Toca una columna para ordenar.</p>
+  <div class="filtros">
+    <input id="q" type="search" placeholder="Nombre o nº…" aria-label="Buscar Pokémon por nombre o número">
+    <select id="fg" aria-label="Generación"><option value="">Gen.</option></select>
+    <select id="ft" aria-label="Tipo"><option value="">Tipo</option></select>
+    <select id="fs" aria-label="Forma"><option value="">Forma</option></select>
+  </div>
+  <p class="cuenta"><b id="cuenta"></b> · La barra de HP va en raíz cuadrada para que también se vean los pequeños.</p>
+  <table>
+    <thead><tr>
+      <th data-k="r">Puesto</th><th data-k="n" class="oc">Nº</th><th data-k="nom">Pokémon</th><th data-k="g" class="oc">Gen.</th>
+      <th class="oc">Tipo</th><th data-k="f" class="oc">Forma</th><th data-k="o">Obras</th><th class="hpc" style="width:20%">HP</th>
+    </tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+  <button class="mas" id="mas">VER MÁS</button>
+</section>
 
-  <section class="panel">
-    <h2>FUENTE DE LOS DATOS</h2>
-    <ul class="fuentes nota">
-      <li><b>Obras por Pokémon:</b> <a href="https://huggingface.co/datasets/CalamitousFelicitousness/prompt-vocab" rel="noopener">prompt-vocab</a>, la lista de etiquetas de rule34.xxx con su número de publicaciones que recopila el proyecto abierto SD.Next (versión del 22 de abril de 2026). Si un Pokémon tiene varias etiquetas, se usa la de más obras. El archivo tiene huecos: 55 Pokémon (por ejemplo Psyduck o Mawile) no aparecen y salen como «sin datos», no como cero.</li>
-      <li><b>Generación, tipos, forma, legendarios y bebés:</b> <a href="https://github.com/PokeAPI/pokeapi" rel="noopener">PokeAPI</a> (sus <a href="https://github.com/PokeAPI/pokeapi/tree/master/data/v2/csv" rel="noopener">tablas CSV</a>). La «forma» es la clasificación oficial de la Pokédex: los iconos de cuadrúpedo, bípedo, humanoide…</li>
-      <li><b>Datos de esta web:</b> <a href="datos.json">datos.json</a>, por si quieres hacer tus propias cuentas.</li>
-    </ul>
-    <p class="nota">El coeficiente de Gini mide lo desigual que es un reparto: 0 si todos tienen lo mismo, 1 si uno se lo queda todo.</p>
-  </section>
-</main>
-<footer>Fuente de los datos: <a href="https://huggingface.co/datasets/CalamitousFelicitousness/prompt-vocab" rel="noopener">prompt-vocab (SD.Next)</a> · <a href="https://github.com/PokeAPI/pokeapi" rel="noopener">PokeAPI</a><br>Hecho por <a href="https://www.instagram.com/elfisicobarbudo/" rel="noopener">El Físico Barbudo</a>. Pokémon es una marca de Nintendo, Game Freak y Creatures; esta web no tiene relación con ellos.</footer>
+<section class="caja" id="iniciales">
+  <h2>¿QUÉ INICIAL ELEGIRÍAS?</h2>
+  <p class="sub">Obras sumadas de las 9 líneas de iniciales de cada tipo (27 Pokémon por tipo). Internet lo tiene claro.</p>
+  <div class="ini" id="ini"></div>
+</section>
+
+<section class="caja" id="graficos">
+  <h2>GRÁFICOS</h2>
+  <p class="sub">Obras del Pokémon típico de cada grupo (mediana). La mediana evita que un Gardevoir lo distorsione todo.</p>
+  <div class="graf">
+    <div><h2>POR GENERACIÓN</h2><div id="ggen"></div></div>
+    <div><h2>POR FORMA</h2><div id="gforma"></div></div>
+    <div class="ancho"><h2>POR TIPO</h2><div id="gtipo" class="cols3"></div></div>
+  </div>
+</section>
+
+<section class="caja" id="fuentes">
+  <h2>FUENTE DE LOS DATOS</h2>
+  <ul class="fuentes">
+    <li><b>Obras por Pokémon:</b> <a href="https://huggingface.co/datasets/CalamitousFelicitousness/prompt-vocab" rel="noopener">prompt-vocab</a>, la lista de etiquetas de rule34.xxx con su número de publicaciones que recopila el proyecto abierto SD.Next (versión del 22 de abril de 2026). Si un Pokémon tiene varias etiquetas, se usa la de más obras. El archivo tiene huecos: 55 Pokémon (por ejemplo Psyduck o Mawile) no aparecen y salen como «sin datos», no como cero.</li>
+    <li><b>Generación, tipos, forma, legendarios y bebés:</b> <a href="https://github.com/PokeAPI/pokeapi" rel="noopener">PokeAPI</a> (sus <a href="https://github.com/PokeAPI/pokeapi/tree/master/data/v2/csv" rel="noopener">tablas CSV</a>). La «forma» es la clasificación oficial de la Pokédex: los iconos de cuadrúpedo, bípedo, humanoide…</li>
+    <li><b>Sprites:</b> los sprites oficiales de los juegos, servidos por <a href="https://github.com/PokeAPI/sprites" rel="noopener">PokeAPI/sprites</a>. No hay ninguna imagen de rule34.xxx.</li>
+    <li><b>Datos de esta web:</b> <a href="datos.json">datos.json</a>, por si quieres hacer tus propias cuentas.</li>
+  </ul>
+  <p class="sub" style="margin-top:12px">El coeficiente de Gini mide lo desigual que es un reparto: 0 si todos tienen lo mismo, 1 si uno se lo queda todo.</p>
+</section>
+
+<footer>Hecho por <a href="https://www.instagram.com/elfisicobarbudo/" rel="noopener">El Físico Barbudo</a> · Fuente: <a href="https://huggingface.co/datasets/CalamitousFelicitousness/prompt-vocab" rel="noopener">prompt-vocab (SD.Next)</a> y <a href="https://github.com/PokeAPI/pokeapi" rel="noopener">PokeAPI</a><br>Pokémon es una marca de Nintendo, Game Freak y Creatures; esta web no tiene relación con ellos.</footer>
+</div>
+
+<div id="ficha" role="tooltip"><div class="spr"><img alt="" id="fimg"></div><div class="n"><span id="fnom"></span><span id="fnum"></span></div><div class="o" id="fobr"></div></div>
+
 <script>
+const SPR=n=>`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${n}.png`;
 const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const med=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length?(s.length%2?s[m]:(s[m-1]+s[m])/2):0};
+const TC={Normal:'#a8a878',Fuego:'#f08030',Agua:'#6890f0',Planta:'#78c850',Eléctrico:'#e0b800',Hielo:'#70c8c8',Lucha:'#c03028',Veneno:'#a040a0',Tierra:'#c8a048',Volador:'#a890f0',Psíquico:'#f85888',Bicho:'#a8b820',Roca:'#b8a038',Fantasma:'#705898',Dragón:'#7038f8',Siniestro:'#705848',Acero:'#a0a0b8',Hada:'#e888c8'};
+const hpCol=f=>f>.5?'var(--hp)':f>.2?'var(--hpm)':'var(--hpb)';
+const hp=(f,col)=>`<div class="c"><div style="width:${f>0?Math.max(1,100*f):0}%;background:${col||hpCol(f)}"></div></div>`;
 fetch('datos.json').then(r=>r.json()).then(raw=>{
   const P=raw.map(([n,nom,g,t,f,leg,bebe,o])=>({n,nom,g,t,f,leg,bebe,o}));
+  const byN=Object.fromEntries(P.map(p=>[p.n,p]));
   const con=P.filter(p=>p.o>0).sort((a,b)=>b.o-a.o); con.forEach((p,i)=>p.r=i+1);
   const tot=con.reduce((s,p)=>s+p.o,0), maxo=con[0].o;
-  // Gini
   const xs=con.map(p=>p.o).sort((a,b)=>a-b),N=xs.length; let g=0; xs.forEach((x,i)=>g+=(2*(i+1)-N-1)*x); g/=N*tot;
   let acc=0,mitad=0; for(const p of con){acc+=p.o;mitad++; if(acc>=tot/2)break}
   const eev=['Eevee','Vaporeon','Jolteon','Flareon','Espeon','Umbreon','Leafeon','Glaceon','Sylveon'];
   const fe=con.filter(p=>eev.includes(p.nom)).reduce((s,p)=>s+p.o,0);
-  document.getElementById('tiles').innerHTML=[
-    [fmt(N),'Pokémon con datos (de 1.025)'],[con[0].nom,'el número 1, con '+fmt(con[0].o)+' obras'],
-    [mitad,'Pokémon se llevan la mitad de todo'],[g.toFixed(2).replace('.',','),'coeficiente de Gini'],
-    [Math.round(100*fe/tot)+' %','para la familia Eevee (9 Pokémon)'],[fmt(med(xs)),'obras tiene el Pokémon típico (mediana)']
-  ].map(([b,s])=>`<div class="tile"><b>${b}</b><span>${s}</span></div>`).join('');
-  // filtros
+  const est=[
+    ['DATOS',fmt(N),'Pokémon con datos (de 1.025)',N/1025],
+    ['Nº 1',con[0].nom,fmt(con[0].o)+' obras',1],
+    ['MITAD',String(mitad),'Pokémon se llevan la mitad de todas las obras',mitad/N],
+    ['GINI',g.toFixed(2).replace('.',','),'coeficiente de Gini (0 = reparto igual, 1 = uno se lo queda todo)',g],
+    ['EEVEE',Math.round(100*fe/tot)+' %','para la familia Eevee (9 Pokémon)',fe/tot],
+    ['TÍPICO',fmt(med(xs)),'obras tiene el Pokémon típico (mediana)',med(xs)/maxo]
+  ];
+  document.getElementById('tiles').innerHTML=est.map(([e,b,s,f])=>`<div class="estado"><div class="fila1"><span>${e}</span></div><b>${b}</b><span class="t">${s}</span><div class="hpbar"><i>HP</i>${hp(Math.min(1,f))}</div></div>`).join('');
   const uniq=a=>[...new Set(a)].sort((x,y)=>(''+x).localeCompare(''+y,'es',{numeric:true}));
   const opt=(id,vals,lab)=>document.getElementById(id).insertAdjacentHTML('beforeend',vals.map(v=>`<option value="${v}">${lab(v)}</option>`).join(''));
   opt('fg',uniq(P.map(p=>p.g)),v=>v+'.ª gen.'); opt('ft',uniq(P.flatMap(p=>p.t)),v=>v); opt('fs',uniq(P.map(p=>p.f)),v=>v);
   let orden='r',asc=true,limite=50;
-  const TC={Normal:'#a8a878',Fuego:'#f08030',Agua:'#6890f0',Planta:'#78c850',Eléctrico:'#e0b800',Hielo:'#70c8c8',Lucha:'#c03028',Veneno:'#a040a0',Tierra:'#c8a048',Volador:'#a890f0',Psíquico:'#f85888',Bicho:'#a8b820',Roca:'#b8a038',Fantasma:'#705898',Dragón:'#7038f8',Siniestro:'#705848',Acero:'#a0a0b8',Hada:'#e888c8'};
-  const hpCol=f=>f>.5?'var(--hp)':f>.2?'var(--hpm)':'var(--hpb)';
   const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
   function pinta(){
     const q=norm(document.getElementById('q').value.trim()),fg=document.getElementById('fg').value,ft=document.getElementById('ft').value,fs=document.getElementById('fs').value;
     let L=P.filter(p=>(!q||norm(p.nom).includes(q)||String(p.n)===q)&&(!fg||p.g==fg)&&(!ft||p.t.includes(ft))&&(!fs||p.f===fs));
     const k=orden; L.sort((a,b)=>{let x=a[k],y=b[k]; if(k==='r'){x=x||1e9;y=y||1e9} if(k==='nom')return asc?x.localeCompare(y,'es'):y.localeCompare(x,'es'); return asc?x-y:y-x});
-    document.querySelectorAll('th[data-k]').forEach(th=>{th.classList.toggle('on',th.dataset.k===orden);th.classList.toggle('asc',th.dataset.k===orden&&asc);th.setAttribute('aria-sort',th.dataset.k===orden?(asc?'ascending':'descending'):'none')});
+    document.querySelectorAll('th[data-k]').forEach(th=>{const on=th.dataset.k===orden;th.classList.toggle('on',on);th.classList.toggle('asc',on&&asc);th.setAttribute('aria-sort',on?(asc?'ascending':'descending'):'none')});
     document.getElementById('cuenta').textContent=L.length+' Pokémon'+(L.length>limite?` · mostrando ${limite}`:'');
-    document.getElementById('tb').innerHTML=L.slice(0,limite).map(p=>`<tr><td class="num rk">${p.r?'#'+p.r:'—'}</td><td class="num oc">${p.n}</td><td>${p.nom}${p.leg?' ★':''}</td><td class="num oc">${p.g}</td><td class="oc">${p.t.map(t=>`<span class="tipo" style="background:${TC[t]||'#888'}">${t}</span>`).join('')}</td><td class="oc">${p.f}</td><td class="num">${p.o?fmt(p.o):'<span class="sin">sin datos</span>'}</td><td><div class="hp"><i>HP</i><div class="caja"><div style="width:${p.o?Math.max(1,100*Math.sqrt(p.o/maxo)):0}%;background:${hpCol(Math.sqrt(p.o/maxo))}"></div></div></div></td></tr>`).join('');
+    document.getElementById('tb').innerHTML=L.slice(0,limite).map(p=>{const f=p.o?Math.sqrt(p.o/maxo):0;return `<tr><td class="num rk">${p.r?'#'+p.r:'—'}</td><td class="num oc">${p.n}</td><td><button class="nom" data-n="${p.n}">${p.nom}</button>${p.leg?' ★':''}</td><td class="num oc">${p.g}</td><td class="oc">${p.t.map(t=>`<span class="tipo" style="background:${TC[t]||'#888'}">${t}</span>`).join('')}</td><td class="oc">${p.f}</td><td class="num">${p.o?fmt(p.o):'<span class="sin">sin datos</span>'}</td><td><div class="hpbar" style="margin:0"><i>HP</i>${hp(f)}</div></td></tr>`}).join('');
     document.getElementById('mas').style.display=L.length>limite?'block':'none';
   }
   ['q','fg','ft','fs'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{limite=50;pinta()}));
   document.querySelectorAll('th[data-k]').forEach(th=>{th.tabIndex=0;const f=()=>{const k=th.dataset.k; if(orden===k)asc=!asc; else{orden=k;asc=(k==='r'||k==='nom'||k==='n'||k==='g')} pinta()};th.addEventListener('click',f);th.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
   document.getElementById('mas').addEventListener('click',()=>{limite+=100;pinta()});
   pinta();
-  // gráficos
-  function barras(id,grupos,col,porClave){
-    const arr=Object.entries(grupos).map(([k,v])=>[k,med(v),v.length]).sort((a,b)=>porClave?parseInt(a[0])-parseInt(b[0]):b[1]-a[1]); const m=Math.max(...arr.map(a=>a[1]));
-    document.getElementById(id).innerHTML=arr.map(([k,v,n])=>`<div class="fila"><span title="${n} Pokémon">${k}</span><div class="b" style="width:${100*v/m}%;background:${typeof col==='function'?col(k):col}"></div><span class="v">${fmt(Math.round(v))}</span></div>`).join('');
+  // Ficha con sprite al pasar el cursor o tocar
+  const ficha=document.getElementById('ficha'),fimg=document.getElementById('fimg');
+  let fija=null;
+  function muestra(btn,x,y){
+    const p=byN[btn.dataset.n]; if(fimg.dataset.n!=p.n){fimg.dataset.n=p.n;fimg.src=SPR(p.n)} fimg.alt='Sprite de '+p.nom;
+    document.getElementById('fnom').textContent=p.nom; document.getElementById('fnum').textContent='Nº'+String(p.n).padStart(3,'0');
+    document.getElementById('fobr').textContent=p.o?fmt(p.o)+' obras · puesto #'+p.r:'sin datos';
+    ficha.style.display='block';
+    const w=ficha.offsetWidth,h=ficha.offsetHeight;
+    let L=x+18,T=y+18; if(L+w>innerWidth-8)L=x-w-18; if(L<8)L=8; if(T+h>innerHeight-8)T=y-h-18; if(T<8)T=8;
+    ficha.style.left=L+'px'; ficha.style.top=T+'px';
   }
-  const G={},T={},F={};
-  con.forEach(p=>{(G[p.g+'.ª gen.']??=[]).push(p.o);p.t.forEach(t=>(T[t]??=[]).push(p.o));(F[p.f]??=[]).push(p.o)});
-  barras('ggen',G,'var(--hp)',true); barras('gtipo',T,k=>TC[k]||'#888'); barras('gforma',F,'#6890f0');
+  const oculta=()=>{ficha.style.display='none'};
+  const tb=document.getElementById('tb');
+  tb.addEventListener('mousemove',e=>{if(fija)return; const b=e.target.closest('.nom'); b?muestra(b,e.clientX,e.clientY):oculta()});
+  tb.addEventListener('mouseleave',()=>{if(!fija)oculta()});
+  tb.addEventListener('click',e=>{const b=e.target.closest('.nom'); if(!b)return; if(fija===b){fija=null;oculta();return} fija=b; const r=b.getBoundingClientRect(); muestra(b,r.right,r.top)});
+  tb.addEventListener('focusin',e=>{const b=e.target.closest('.nom'); if(b){const r=b.getBoundingClientRect();muestra(b,r.right,r.top)}});
+  tb.addEventListener('focusout',()=>{if(!fija)oculta()});
+  document.addEventListener('click',e=>{if(fija&&!e.target.closest('.nom')){fija=null;oculta()}});
+  addEventListener('scroll',()=>{if(fija){fija=null;oculta()}},{passive:true});
+  // Iniciales
   const INI={Fuego:[4,5,6,155,156,157,255,256,257,390,391,392,498,499,500,653,654,655,725,726,727,813,814,815,909,910,911],
              Planta:[1,2,3,152,153,154,252,253,254,387,388,389,495,496,497,650,651,652,722,723,724,810,811,812,906,907,908],
              Agua:[7,8,9,158,159,160,258,259,260,393,394,395,501,502,503,656,657,658,728,729,730,816,817,818,912,913,914]};
-  const byN=Object.fromEntries(P.map(p=>[p.n,p]));
   const sum=Object.entries(INI).map(([k,ids])=>{const L=ids.map(i=>byN[i]);return [k,L.reduce((s,p)=>s+p.o,0),L.filter(p=>p.o).sort((a,b)=>b.o-a.o).slice(0,3)]}).sort((a,b)=>b[1]-a[1]);
-  const col={Fuego:'#f08030',Agua:'#6890f0',Planta:'#78c850'};
-  document.getElementById('iniciales').innerHTML=sum.map(([k,v,top])=>`<div class="fila"><span>${k}</span><div class="b" style="width:${100*v/sum[0][1]}%;background:${col[k]}"></div><span class="v">${fmt(v)}</span></div><p class="ini">${top.map(p=>p.nom+' ('+fmt(p.o)+')').join(' · ')}</p>`).join('');
+  document.getElementById('ini').innerHTML=sum.map(([k,v,top],i)=>`<div class="estado"><div class="fila1"><span>${k.toUpperCase()}</span><span>${i===0?'¡GANA!':''}</span></div><div class="sprs">${top.map(p=>`<img src="${SPR(p.n)}" alt="${p.nom}" title="${p.nom}" loading="lazy">`).join('')}</div><b>${fmt(v)}</b><span class="nombres">${top.map(p=>p.nom+' ('+fmt(p.o)+')').join(' · ')}</span><div class="hpbar"><i>HP</i>${hp(v/sum[0][1],TC[k])}</div></div>`).join('');
+  // Gráficos
+  function barras(id,grupos,col,porClave){
+    const arr=Object.entries(grupos).map(([k,v])=>[k,med(v),v.length]).sort((a,b)=>porClave?parseInt(a[0])-parseInt(b[0]):b[1]-a[1]); const m=Math.max(...arr.map(a=>a[1]));
+    document.getElementById(id).innerHTML=arr.map(([k,v,n])=>`<div class="barra"><span title="${n} Pokémon">${k}</span>${hp(v/m,typeof col==='function'?col(k):col)}<span class="v">${fmt(v)}</span></div>`).join('');
+  }
+  const G={},T={},F={};
+  con.forEach(p=>{(G[p.g+'.ª gen.']??=[]).push(p.o);p.t.forEach(t=>(T[t]??=[]).push(p.o));(F[p.f]??=[]).push(p.o)});
+  barras('ggen',G,'var(--hp)',true); barras('gforma',F,'#6890f0'); barras('gtipo',T,k=>TC[k]||'#888');
 });
 </script>
 </body>
