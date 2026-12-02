@@ -17,26 +17,33 @@ header{padding:22px 16px 18px;position:relative;border-bottom:6px solid var(--ro
 .led{width:16px;height:16px;border-radius:50%;border:2px solid var(--tinta)}
 .pantalla{background:var(--gb3);border:10px solid #dedede;border-radius:6px 6px 6px 36px;box-shadow:inset 0 0 0 3px var(--gb1),0 0 0 3px var(--tinta);padding:18px;color:var(--gb0)}
 h1{font-family:Pixel;font-size:clamp(16px,4vw,28px);line-height:1.5;margin:0 0 12px;color:var(--gb0)}
-header p{margin:0;font-family:Pixel;font-size:11px;line-height:2}
-.fuente-top{margin-top:12px}
+header p{margin:0;max-width:62ch;font-size:16px;line-height:1.6}
+.marca{margin-left:auto;font-family:Pixel;font-size:11px;color:#fff;text-shadow:2px 2px 0 var(--rojo2)}
+.fuente-top{margin-top:10px!important;font-size:14px!important}
 .fuente-top a{color:var(--gb0)}
 main{padding:8px 12px}
 .panel{background:var(--papel);border:4px solid var(--tinta);border-radius:10px;box-shadow:inset 0 0 0 3px var(--papel),inset 0 0 0 6px var(--tinta);padding:20px 18px;margin:20px 0}
 h2{font-family:Pixel;font-size:13px;line-height:1.6;margin:0 0 14px}
 h2::before{content:"▶ ";}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .tile{background:var(--gb3);border:3px solid var(--gb0);padding:12px;color:var(--gb0)}
 .tile b{display:block;font-family:Pixel;font-size:clamp(13px,2.2vw,18px);overflow-wrap:anywhere;margin-bottom:8px}
 .tile span{font-size:13px}
-.filtros{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.filtros{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+.filtros>*{min-width:0;width:100%}
 input,select{font-family:Pixel;font-size:10px;background:#fff;color:var(--tinta);border:3px solid var(--tinta);border-radius:4px;padding:10px}
-input{flex:1 1 220px}
+input::placeholder{color:#777}
+:focus-visible{outline:3px solid #3b9cf2;outline-offset:2px}
 table{width:100%;border-collapse:collapse;font-family:Pixel;font-size:10px}
 th{text-align:left;padding:10px 6px;border-bottom:3px solid var(--tinta);cursor:pointer;user-select:none;white-space:nowrap}
 th[data-k]:hover{color:var(--rojo)}
+th[data-k]::after{content:" ↕";color:#aaa}
+th.on::after{content:" ▼";color:var(--rojo)}
+th.on.asc::after{content:" ▲"}
 td{padding:7px 6px;border-bottom:2px dotted #c8c8c0;vertical-align:middle;line-height:1.6}
 tr:hover td{background:#e8f0d0}
 td.num{text-align:right;white-space:nowrap}
+td.rk{text-align:left;color:var(--suave)}
 .hp{display:flex;align-items:center;gap:4px;font-family:Pixel;font-size:8px;color:#f8a800}
 .hp i{font-style:normal;background:var(--tinta);color:#f8a800;padding:1px 3px;border-radius:3px 0 0 3px}
 .hp .caja{flex:1;height:10px;border:2px solid var(--tinta);border-radius:0 6px 6px 0;background:#fff;padding:1px}
@@ -44,23 +51,28 @@ td.num{text-align:right;white-space:nowrap}
 .tipo{display:inline-block;font-family:Pixel;font-size:7px;padding:3px 4px;margin:1px 2px 1px 0;border-radius:3px;color:#fff;text-shadow:1px 1px 0 #0006;border:1px solid #0004}
 .sin{color:#909090}
 .graf{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
-.fila{display:grid;grid-template-columns:120px 1fr 64px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.fila{display:grid;grid-template-columns:132px 1fr 64px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
 .fila>span:first-child{font-family:Pixel;font-size:9px}
 .fila .b{height:12px;border:2px solid var(--tinta);border-radius:0 6px 6px 0}
 .fila .v{text-align:right;font-family:Pixel;font-size:9px}
 .nota{font-size:14px;color:var(--suave)}
+.ini{margin:0 0 12px 140px;font-size:13px;color:var(--suave)}
 .mas{display:block;margin:14px auto 0;font-family:Pixel;font-size:11px;background:#fff;color:var(--tinta);border:3px solid var(--tinta);border-radius:6px;padding:12px 16px;cursor:pointer}
 .mas::before{content:"▶ "}
 a{color:var(--rojo2);font-weight:600}
 .fuentes li{margin:6px 0}
 footer{text-align:center;padding:16px 16px 40px;color:#fff;font-size:13px}
 footer a{color:#fff}
-@media (max-width:640px){.oc{display:none}.fila{grid-template-columns:96px 1fr 56px}.lente{width:48px;height:48px}}
+@media (max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)}.filtros{grid-template-columns:1fr 1fr 1fr}.filtros input{grid-column:1/-1}}
+@media (max-width:640px){.oc{display:none}.fila{grid-template-columns:104px 1fr 52px}.ini{margin-left:0}.lente{width:48px;height:48px}
+.panel{padding:16px 12px}.tile{padding:10px}.tile span{font-size:12px}
+.hp i{display:none}.hp .caja{border-radius:0 6px 6px 0}th.hpc{width:34%!important}table{font-size:9px}td{padding:7px 3px}
+.filtros select{font-size:8px;padding:10px 4px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="luces"><div class="lente"></div><div class="led" style="background:#f03030"></div><div class="led" style="background:#f8d030"></div><div class="led" style="background:#48d048"></div></div>
+  <div class="luces"><div class="lente"></div><div class="led" style="background:#f03030"></div><div class="led" style="background:#f8d030"></div><div class="led" style="background:#48d048"></div><span class="marca">POKéDEX R34</span></div>
   <div class="pantalla">
   <h1>POKéMON EN LA RULE 34</h1>
   <p>«Si existe, hay porno de ello». Pero no a partes iguales. Esta web solo usa <b>nombres y números</b>: cuántas obras lleva la etiqueta de cada Pokémon en rule34.xxx. No hay ni una imagen.</p>
@@ -76,16 +88,16 @@ footer a{color:#fff}
   <section class="panel">
     <h2>BUSCA TU POKÉMON</h2>
     <div class="filtros">
-      <input id="q" type="search" placeholder="Nombre o nº de la Pokédex…" aria-label="Buscar Pokémon">
-      <select id="fg" aria-label="Generación"><option value="">Todas las generaciones</option></select>
-      <select id="ft" aria-label="Tipo"><option value="">Todos los tipos</option></select>
-      <select id="fs" aria-label="Forma"><option value="">Todas las formas</option></select>
+      <input id="q" type="search" placeholder="Nombre o nº…" aria-label="Buscar Pokémon">
+      <select id="fg" aria-label="Generación"><option value="">Gen.</option></select>
+      <select id="ft" aria-label="Tipo"><option value="">Tipo</option></select>
+      <select id="fs" aria-label="Forma"><option value="">Forma</option></select>
     </div>
-    <p class="nota"><span id="cuenta"></span> La barra de HP va en raíz cuadrada para que también se vean los pequeños.</p>
+    <p class="nota"><b id="cuenta"></b><br>Toca una columna para ordenar. La barra de HP va en raíz cuadrada para que también se vean los pequeños.</p>
     <table>
       <thead><tr>
         <th data-k="r">Puesto</th><th data-k="n" class="oc">Nº</th><th data-k="nom">Pokémon</th><th data-k="g" class="oc">Gen.</th>
-        <th class="oc">Tipo</th><th data-k="f" class="oc">Forma</th><th data-k="o">Obras</th><th style="width:22%" title="Longitud proporcional a la raíz cuadrada de las obras, para que se vean también los pequeños">HP</th>
+        <th class="oc">Tipo</th><th data-k="f" class="oc">Forma</th><th data-k="o">Obras</th><th class="hpc" style="width:22%" title="Longitud proporcional a la raíz cuadrada de las obras, para que se vean también los pequeños">HP</th>
       </tr></thead>
       <tbody id="tb"></tbody>
     </table>
@@ -135,7 +147,7 @@ fetch('datos.json').then(r=>r.json()).then(raw=>{
   // filtros
   const uniq=a=>[...new Set(a)].sort((x,y)=>(''+x).localeCompare(''+y,'es',{numeric:true}));
   const opt=(id,vals,lab)=>document.getElementById(id).insertAdjacentHTML('beforeend',vals.map(v=>`<option value="${v}">${lab(v)}</option>`).join(''));
-  opt('fg',uniq(P.map(p=>p.g)),v=>v+'.ª generación'); opt('ft',uniq(P.flatMap(p=>p.t)),v=>v); opt('fs',uniq(P.map(p=>p.f)),v=>v);
+  opt('fg',uniq(P.map(p=>p.g)),v=>v+'.ª gen.'); opt('ft',uniq(P.flatMap(p=>p.t)),v=>v); opt('fs',uniq(P.map(p=>p.f)),v=>v);
   let orden='r',asc=true,limite=50;
   const TC={Normal:'#a8a878',Fuego:'#f08030',Agua:'#6890f0',Planta:'#78c850',Eléctrico:'#e0b800',Hielo:'#70c8c8',Lucha:'#c03028',Veneno:'#a040a0',Tierra:'#c8a048',Volador:'#a890f0',Psíquico:'#f85888',Bicho:'#a8b820',Roca:'#b8a038',Fantasma:'#705898',Dragón:'#7038f8',Siniestro:'#705848',Acero:'#a0a0b8',Hada:'#e888c8'};
   const hpCol=f=>f>.5?'var(--hp)':f>.2?'var(--hpm)':'var(--hpb)';
@@ -144,29 +156,30 @@ fetch('datos.json').then(r=>r.json()).then(raw=>{
     const q=norm(document.getElementById('q').value.trim()),fg=document.getElementById('fg').value,ft=document.getElementById('ft').value,fs=document.getElementById('fs').value;
     let L=P.filter(p=>(!q||norm(p.nom).includes(q)||String(p.n)===q)&&(!fg||p.g==fg)&&(!ft||p.t.includes(ft))&&(!fs||p.f===fs));
     const k=orden; L.sort((a,b)=>{let x=a[k],y=b[k]; if(k==='r'){x=x||1e9;y=y||1e9} if(k==='nom')return asc?x.localeCompare(y,'es'):y.localeCompare(x,'es'); return asc?x-y:y-x});
+    document.querySelectorAll('th[data-k]').forEach(th=>{th.classList.toggle('on',th.dataset.k===orden);th.classList.toggle('asc',th.dataset.k===orden&&asc);th.setAttribute('aria-sort',th.dataset.k===orden?(asc?'ascending':'descending'):'none')});
     document.getElementById('cuenta').textContent=L.length+' Pokémon'+(L.length>limite?` · mostrando ${limite}`:'');
-    document.getElementById('tb').innerHTML=L.slice(0,limite).map(p=>`<tr><td class="num">${p.r?'#'+p.r:'—'}</td><td class="num oc">${p.n}</td><td>${p.nom}${p.leg?' ★':''}</td><td class="num oc">${p.g}</td><td class="oc">${p.t.map(t=>`<span class="tipo" style="background:${TC[t]||'#888'}">${t}</span>`).join('')}</td><td class="oc">${p.f}</td><td class="num">${p.o?fmt(p.o):'<span class="sin">sin datos</span>'}</td><td><div class="hp"><i>HP</i><div class="caja"><div style="width:${p.o?Math.max(1,100*Math.sqrt(p.o/maxo)):0}%;background:${hpCol(Math.sqrt(p.o/maxo))}"></div></div></div></td></tr>`).join('');
+    document.getElementById('tb').innerHTML=L.slice(0,limite).map(p=>`<tr><td class="num rk">${p.r?'#'+p.r:'—'}</td><td class="num oc">${p.n}</td><td>${p.nom}${p.leg?' ★':''}</td><td class="num oc">${p.g}</td><td class="oc">${p.t.map(t=>`<span class="tipo" style="background:${TC[t]||'#888'}">${t}</span>`).join('')}</td><td class="oc">${p.f}</td><td class="num">${p.o?fmt(p.o):'<span class="sin">sin datos</span>'}</td><td><div class="hp"><i>HP</i><div class="caja"><div style="width:${p.o?Math.max(1,100*Math.sqrt(p.o/maxo)):0}%;background:${hpCol(Math.sqrt(p.o/maxo))}"></div></div></div></td></tr>`).join('');
     document.getElementById('mas').style.display=L.length>limite?'block':'none';
   }
   ['q','fg','ft','fs'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{limite=50;pinta()}));
-  document.querySelectorAll('th[data-k]').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k; if(orden===k)asc=!asc; else{orden=k;asc=(k==='r'||k==='nom'||k==='n'||k==='g')} pinta()}));
+  document.querySelectorAll('th[data-k]').forEach(th=>{th.tabIndex=0;const f=()=>{const k=th.dataset.k; if(orden===k)asc=!asc; else{orden=k;asc=(k==='r'||k==='nom'||k==='n'||k==='g')} pinta()};th.addEventListener('click',f);th.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
   document.getElementById('mas').addEventListener('click',()=>{limite+=100;pinta()});
   pinta();
   // gráficos
   function barras(id,grupos,col,porClave){
     const arr=Object.entries(grupos).map(([k,v])=>[k,med(v),v.length]).sort((a,b)=>porClave?parseInt(a[0])-parseInt(b[0]):b[1]-a[1]); const m=Math.max(...arr.map(a=>a[1]));
-    document.getElementById(id).innerHTML=arr.map(([k,v,n])=>`<div class="fila"><span title="${n} Pokémon">${k}</span><div class="b" style="width:${100*v/m}%;background:${col}"></div><span class="v">${fmt(Math.round(v))}</span></div>`).join('');
+    document.getElementById(id).innerHTML=arr.map(([k,v,n])=>`<div class="fila"><span title="${n} Pokémon">${k}</span><div class="b" style="width:${100*v/m}%;background:${typeof col==='function'?col(k):col}"></div><span class="v">${fmt(Math.round(v))}</span></div>`).join('');
   }
   const G={},T={},F={};
   con.forEach(p=>{(G[p.g+'.ª gen.']??=[]).push(p.o);p.t.forEach(t=>(T[t]??=[]).push(p.o));(F[p.f]??=[]).push(p.o)});
-  barras('ggen',G,'var(--hp)',true); barras('gtipo',T,'#f85888'); barras('gforma',F,'#6890f0');
+  barras('ggen',G,'var(--hp)',true); barras('gtipo',T,k=>TC[k]||'#888'); barras('gforma',F,'#6890f0');
   const INI={Fuego:[4,5,6,155,156,157,255,256,257,390,391,392,498,499,500,653,654,655,725,726,727,813,814,815,909,910,911],
              Planta:[1,2,3,152,153,154,252,253,254,387,388,389,495,496,497,650,651,652,722,723,724,810,811,812,906,907,908],
              Agua:[7,8,9,158,159,160,258,259,260,393,394,395,501,502,503,656,657,658,728,729,730,816,817,818,912,913,914]};
   const byN=Object.fromEntries(P.map(p=>[p.n,p]));
   const sum=Object.entries(INI).map(([k,ids])=>{const L=ids.map(i=>byN[i]);return [k,L.reduce((s,p)=>s+p.o,0),L.filter(p=>p.o).sort((a,b)=>b.o-a.o).slice(0,3)]}).sort((a,b)=>b[1]-a[1]);
   const col={Fuego:'#f08030',Agua:'#6890f0',Planta:'#78c850'};
-  document.getElementById('iniciales').innerHTML=sum.map(([k,v,top])=>`<div class="fila"><span>${k}</span><div class="b" style="width:${100*v/sum[0][1]}%;background:${col[k]}"></div><span class="v">${fmt(v)}</span></div><p class="nota" style="margin:0 0 12px 128px;font-size:13px">${top.map(p=>p.nom+' ('+fmt(p.o)+')').join(' · ')}</p>`).join('');
+  document.getElementById('iniciales').innerHTML=sum.map(([k,v,top])=>`<div class="fila"><span>${k}</span><div class="b" style="width:${100*v/sum[0][1]}%;background:${col[k]}"></div><span class="v">${fmt(v)}</span></div><p class="ini">${top.map(p=>p.nom+' ('+fmt(p.o)+')').join(' · ')}</p>`).join('');
 });
 </script>
 </body>
